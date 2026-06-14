@@ -6,8 +6,9 @@ LLM に作らせた yttoc を、自分の手で tinker して理解するため�
 
 ## メンタルモデル：アーティファクト駆動パイプライン
 
-YouTube URL を、LLM を使って段階的に JSON アーティファクトへ変換する CLI パイプライン。
-各段は「前段が書いたファイル」を読んで「次のファイル」を書くだけ。段間の通信はグローバル状態でなく**ファイル**。
+YouTube URL を、段階的にキャッシュ済みアーティファクトへ変換する CLI パイプライン。
+主要な永続境界はグローバル状態ではなく**ファイル**。ただし `xscript` の `Segment` はファイルに書かず、
+後続段へ渡されるメモリ上の中間表現。
 
 ```
 URL
@@ -41,13 +42,13 @@ summaries.json  ← toc.json に従属する派生キャッシュ
 ```
 
 > まずコードより先にこの 4 ファイルを実物で見ると、プロジェクトの 8 割が分かる。
-> モジュールは「このファイル → あのファイル」の純粋変換にすぎない。
+> モジュールの多くは「このアーティファクトを読む / 作る / 表示する」責務として読める。
 
 ## 進め方（依存順に 1 モジュールずつ）
 
 | 回 | モジュール (notebook) | なぜこの順 |
 |---|---|---|
-| 0 | 教材セットアップ | 短い動画 1 本 + この `learn-yttoc` ブランチ |
+| 0 | 教材セットアップ | 短い動画 1 本 + disposable な `learn-yttoc-YYYYMMDD` ブランチ |
 | 1 | `nbs/00_core.ipynb` | 全モジュールの「語彙」= 型（Segment / Meta / TocFile） |
 | 2 | `nbs/07_cache.ipynb` | ファイル境界（パス・読み書き・atomic write） |
 | 3 | `nbs/02_xscript.ipynb` | 純パース。ネットワークなしで壊して学べる |
@@ -59,17 +60,22 @@ summaries.json  ← toc.json に従属する派生キャッシュ
 ## 1 セッションのハンズオン・ループ（核）
 
 ```
-1. 実物を見る     ~/.cache/yttoc/<id>/ の該当ファイルを開く
-2. scratch で触る  notebook に #| eval: false セルを足して中身を覗く
+1. 実物を見る       ~/.cache/yttoc/<id>/ の該当ファイルを開く
+2. scratch で触る    notebook に #| eval: false セルを足して中身を覗く
 3. 1 箇所だけ変える  小さな diff（例: format_toc_line の出力を変える）
-4. 確認           .venv/bin/nbdev-test --path nbs/0X_*.ipynb && git diff
-5. 残す/捨てる     理解できたら scratch を捨て、test/example セルに昇格
+4. 速く確認         .venv/bin/nbdev-test --path nbs/02_xscript.ipynb
+5. 残す/捨てる       scratch を削除するか、test/example セルに昇格
+6. 残す前に検証      notebook normalize + .venv/bin/nbdev-prepare + git diff
 ```
+
+`tinker` 中は狭い notebook test で十分。commit 候補として残す前だけ、export 済み `yttoc/*.py` と
+docs index が stale にならないように `nbdev-prepare` まで通す。
 
 ### 安全策
 
 - いじるのは `nbs/*.ipynb` のみ。`yttoc/*.py` は生成物（読む用）。
 - LLM が絡む toc / summarize は、最初は本物の API を叩かず **cached json を読むセル**から。
+- raw scratch は原則 commit しない。残すなら `# Test:` / `# Example:` として読む価値のあるセルへ昇格する。
 - LLM への聞き方：「実装するな。**入出力と副作用だけ**説明して」「**3 行で変えられる練習問題**を出して」「私の **diff をレビュー**して」。
 
 ### 各モジュールの理解チェック（6 問）
@@ -87,12 +93,13 @@ summaries.json  ← toc.json に従属する派生キャッシュ
 
 | 何を | どこに | 役割 |
 |---|---|---|
-| **生の tinker 記録** | **notebook のセル**（markdown + `# Test:` / `# Example:`） | 日々の学び。コードの隣にあり CI で生き続ける「動く理解」 |
+| 短期 scratch | notebook の `#| eval: false` セル | その場の観察用。理解できたら削除 |
+| 残す tinker | notebook の `# Test:` / `# Example:` セル | コードの隣にあり CI で生き続ける「動く理解」 |
 | 学習プラン | `docs/learning-plan.md`（このファイル） | 追える手順書 |
 | onboarding 概観 | `docs/learning-log.md` | 理解が固まった内容を curated にまとめた、将来の読者向け概観 |
 
 > 別建ての「学習ログ markdown」は作らない（nbdev 原則に反し、notebook と二重管理になる）。
-> 意味のある tinker 記録は notebook のセルに残す。`learning-log.md` はあくまで完成した理解の概観。
+> 意味のある tinker 記録だけ notebook のセルに残す。`learning-log.md` はあくまで完成した理解の概観。
 
 ### scratch → 残すセルの例
 
