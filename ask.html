@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -13,10 +13,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -71,14 +74,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-3d242d70d41cd9edc5ebe4da1d712dc5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-f803fa4e565d46961d2a1845e6c2e3f5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -117,11 +121,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="twitter:card" content="summary">
 </head>
 
-<body class="nav-sidebar floating nav-fixed quarto-light">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
@@ -133,13 +137,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ask.html">ask</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ask.html">ask</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -147,7 +151,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -216,39 +220,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#design" id="toc-design" class="nav-link active" data-scroll-target="#design">Design</a>
-  <ul class="collapse">
-  <li><a href="#dispatch_tool" id="toc-dispatch_tool" class="nav-link" data-scroll-target="#dispatch_tool">dispatch_tool</a></li>
-  <li><a href="#openai_tools" id="toc-openai_tools" class="nav-link" data-scroll-target="#openai_tools">openai_tools</a></li>
-  <li><a href="#make_tool" id="toc-make_tool" class="nav-link" data-scroll-target="#make_tool">make_tool</a></li>
-  <li><a href="#toolentry" id="toc-toolentry" class="nav-link" data-scroll-target="#toolentry">ToolEntry</a></li>
-  <li><a href="#askresponse" id="toc-askresponse" class="nav-link" data-scroll-target="#askresponse">AskResponse</a></li>
-  <li><a href="#citation" id="toc-citation" class="nav-link" data-scroll-target="#citation">Citation</a></li>
-  <li><a href="#getxscriptrangeargs" id="toc-getxscriptrangeargs" class="nav-link" data-scroll-target="#getxscriptrangeargs">GetXscriptRangeArgs</a></li>
-  <li><a href="#getsummariesargs" id="toc-getsummariesargs" class="nav-link" data-scroll-target="#getsummariesargs">GetSummariesArgs</a></li>
-  </ul></li>
-  <li><a href="#format_citations" id="toc-format_citations" class="nav-link" data-scroll-target="#format_citations">format_citations</a>
-  <ul class="collapse">
-  <li><a href="#build_registry" id="toc-build_registry" class="nav-link" data-scroll-target="#build_registry">build_registry</a></li>
-  <li><a href="#format_citations-1" id="toc-format_citations-1" class="nav-link" data-scroll-target="#format_citations-1">format_citations</a></li>
-  </ul></li>
-  <li><a href="#tool-dispatcher-and-ask-loop" id="toc-tool-dispatcher-and-ask-loop" class="nav-link" data-scroll-target="#tool-dispatcher-and-ask-loop">Tool dispatcher and ask() loop</a>
-  <ul class="collapse">
-  <li><a href="#ask" id="toc-ask" class="nav-link" data-scroll-target="#ask">ask</a></li>
-  </ul></li>
-  <li><a href="#cli" id="toc-cli" class="nav-link" data-scroll-target="#cli">CLI</a>
-  <ul class="collapse">
-  <li><a href="#yttoc_ask" id="toc-yttoc_ask" class="nav-link" data-scroll-target="#yttoc_ask">yttoc_ask</a></li>
-  </ul></li>
+  <li><a href="#design" id="toc-design" class="nav-link active" data-scroll-target="#design">Design</a></li>
+  <li><a href="#format_citations" id="toc-format_citations" class="nav-link" data-scroll-target="#format_citations">format_citations</a></li>
+  <li><a href="#tool-dispatcher-and-ask-loop" id="toc-tool-dispatcher-and-ask-loop" class="nav-link" data-scroll-target="#tool-dispatcher-and-ask-loop">Tool dispatcher and ask() loop</a></li>
+  <li><a href="#cli" id="toc-cli" class="nav-link" data-scroll-target="#cli">CLI</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/doyu/yttoc/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="ask.html.md"><i class="bi bi-file-code"></i>Markdown</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -279,44 +263,53 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="design">Design</h2>
 <p><code>yttoc-ask</code> is a read-only reasoning shell. It exposes 2 thin tools (<a href="https://doyu.github.io/yttoc/summarize.html#get_summaries"><code>get_summaries</code></a>, <a href="https://doyu.github.io/yttoc/xscript.html#get_xscript_range"><code>get_xscript_range</code></a>) to an LLM via the OpenAI Responses API. The LLM decides what to fetch. Python only formats output.</p>
 <p>See <code>docs/superpowers/specs/2026-04-16-yttoc-ask-design.md</code> for full design rationale.</p>
+<div id="7a83b95d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.168027+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.174224+00:00&quot;,&quot;total&quot;:0.006199922000000413}}" data-execution_count="3">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/ask.py#L82" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="dispatch_tool" class="level3">
 <h3 class="anchored" data-anchor-id="dispatch_tool">dispatch_tool</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> dispatch_tool(</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    registry:<span class="bu">dict</span>, name:<span class="bu">str</span>, raw_args:<span class="bu">str</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    registry:<span class="bu">dict</span>[<span class="bu">str</span>, __main__.ToolEntry], name:<span class="bu">str</span>, raw_args:<span class="bu">str</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">str</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><em>Validate args via Pydantic, call handler, return JSON result.</em></p>
+</section>
+</div>
+<div id="6f27c159" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.174318+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.177759+00:00&quot;,&quot;total&quot;:0.0034437090000025705}}" data-execution_count="4">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/ask.py#L71" target="_blank" style="float:right; font-size:smaller">source</a></p>
-</section>
 <section id="openai_tools" class="level3">
 <h3 class="anchored" data-anchor-id="openai_tools">openai_tools</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> openai_tools(</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    registry:<span class="bu">dict</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">list</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    registry:<span class="bu">dict</span>[<span class="bu">str</span>, __main__.ToolEntry]</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">list</span>[<span class="bu">dict</span>[<span class="bu">str</span>, typing.Any]]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><em>Extract OpenAI tool schemas from a registry.</em></p>
+</section>
+</div>
+<div id="d4e8c330" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.177871+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.181340+00:00&quot;,&quot;total&quot;:0.0034717480000026057}}" data-execution_count="5">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/ask.py#L53" target="_blank" style="float:right; font-size:smaller">source</a></p>
-</section>
 <section id="make_tool" class="level3">
 <h3 class="anchored" data-anchor-id="make_tool">make_tool</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make_tool(</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    name:<span class="bu">str</span>, description:<span class="bu">str</span>, args_model:<span class="bu">type</span>, handler:Callable</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>ToolEntry:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    name:<span class="bu">str</span>, description:<span class="bu">str</span>, args_model:<span class="bu">type</span>[pydantic.main.BaseModel], handler:Callable[..., Any]</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>__main__.ToolEntry:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><em>Bundle a tool’s schema, arg model, and handler into a ToolEntry.</em></p>
+</section>
+</div>
+<div id="2015493d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.181426+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.184245+00:00&quot;,&quot;total&quot;:0.0028217589999997017}}" data-execution_count="6">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/ask.py#L47" target="_blank" style="float:right; font-size:smaller">source</a></p>
-</section>
 <section id="toolentry" class="level3">
 <h3 class="anchored" data-anchor-id="toolentry">ToolEntry</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ToolEntry(</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    schema:<span class="bu">dict</span>, args_model:<span class="bu">type</span>, handler:Callable</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    schema:<span class="bu">dict</span>[<span class="bu">str</span>, typing.Any], args_model:<span class="bu">type</span>[pydantic.main.BaseModel], handler:Callable[..., Any]</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="va">None</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><em>One tool in the registry — like a C struct bundling schema + handler.</em></p>
+</section>
+</div>
+<div id="6f67a334" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.184332+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.187928+00:00&quot;,&quot;total&quot;:0.0035993429999976456}}" data-execution_count="7">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/ask.py#L39" target="_blank" style="float:right; font-size:smaller">source</a></p>
-</section>
 <section id="askresponse" class="level3">
 <h3 class="anchored" data-anchor-id="askresponse">AskResponse</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> AskResponse(</span>
@@ -347,9 +340,11 @@ __pydantic_extra__: A dictionary containing extra values, if [`extra`][pydantic.
     is set to `'allow'`.
 __pydantic_fields_set__: The names of fields explicitly set during instantiation.
 __pydantic_private__: Values of private attributes set on the model instance.</code></pre>
+</section>
+</div>
+<div id="57640142" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.188024+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.191682+00:00&quot;,&quot;total&quot;:0.003660772000003476}}" data-execution_count="8">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/ask.py#L35" target="_blank" style="float:right; font-size:smaller">source</a></p>
-</section>
 <section id="citation" class="level3">
 <h3 class="anchored" data-anchor-id="citation">Citation</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> Citation(</span>
@@ -380,9 +375,11 @@ __pydantic_extra__: A dictionary containing extra values, if [`extra`][pydantic.
     is set to `'allow'`.
 __pydantic_fields_set__: The names of fields explicitly set during instantiation.
 __pydantic_private__: Values of private attributes set on the model instance.</code></pre>
+</section>
+</div>
+<div id="53c84780" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.191798+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.195404+00:00&quot;,&quot;total&quot;:0.0036073579999964522}}" data-execution_count="9">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/ask.py#L28" target="_blank" style="float:right; font-size:smaller">source</a></p>
-</section>
 <section id="getxscriptrangeargs" class="level3">
 <h3 class="anchored" data-anchor-id="getxscriptrangeargs">GetXscriptRangeArgs</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> GetXscriptRangeArgs(</span>
@@ -413,9 +410,11 @@ __pydantic_extra__: A dictionary containing extra values, if [`extra`][pydantic.
     is set to `'allow'`.
 __pydantic_fields_set__: The names of fields explicitly set during instantiation.
 __pydantic_private__: Values of private attributes set on the model instance.</code></pre>
+</section>
+</div>
+<div id="28b4014f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.195502+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.199076+00:00&quot;,&quot;total&quot;:0.003575933000000475}}" data-execution_count="10">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/ask.py#L25" target="_blank" style="float:right; font-size:smaller">source</a></p>
-</section>
 <section id="getsummariesargs" class="level3">
 <h3 class="anchored" data-anchor-id="getsummariesargs">GetSummariesArgs</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> GetSummariesArgs(</span>
@@ -447,28 +446,34 @@ __pydantic_extra__: A dictionary containing extra values, if [`extra`][pydantic.
 __pydantic_fields_set__: The names of fields explicitly set during instantiation.
 __pydantic_private__: Values of private attributes set on the model instance.</code></pre>
 </section>
+</div>
 </section>
 <section id="format_citations" class="level2">
 <h2 class="anchored" data-anchor-id="format_citations">format_citations</h2>
+<div id="65d21376" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.201192+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.204446+00:00&quot;,&quot;total&quot;:0.003256167000003529}}" data-execution_count="12">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/ask.py#L134" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="build_registry" class="level3">
 <h3 class="anchored" data-anchor-id="build_registry">build_registry</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> build_registry(</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    root:Path</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">dict</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    root:pathlib.Path</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">dict</span>[<span class="bu">str</span>, __main__.ToolEntry]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><em>Build the tool registry with handlers bound to the given cache root.</em></p>
+</section>
+</div>
+<div id="692fbbef" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.204530+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.208317+00:00&quot;,&quot;total&quot;:0.003788888999999074}}" data-execution_count="13">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/ask.py#L111" target="_blank" style="float:right; font-size:smaller">source</a></p>
-</section>
 <section id="format_citations-1" class="level3">
 <h3 class="anchored" data-anchor-id="format_citations-1">format_citations</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> format_citations(</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    citations:<span class="bu">list</span>, <span class="co"># List of Citation objects</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    root:Path<span class="op">=</span><span class="va">None</span>, <span class="co"># Cache root for summaries lookup</span></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">list</span>: <span class="co"># Formatted citation lines</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    citations:<span class="bu">list</span>[__main__.Citation], <span class="co"># List of Citation objects</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    root:pathlib.Path<span class="op">=</span><span class="va">None</span>, <span class="co"># Cache root for summaries lookup</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">list</span>[<span class="bu">str</span>]: <span class="co"># Formatted citation lines</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><em>Resolve Citation objects into display lines with YouTube deep links.</em></p>
-<div id="4ba2cc03" class="cell">
+</section>
+</div>
+<div id="4ba2cc03" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.208417+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.210579+00:00&quot;,&quot;total&quot;:0.0021640570000016623}}" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test: format_citations resolves Citation objects to display string</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> tempfile <span class="im">import</span> TemporaryDirectory</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -523,10 +528,9 @@ __pydantic_private__: Values of private attributes set on the model instance.</c
 <span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'ok'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-</section>
 <section id="tool-dispatcher-and-ask-loop" class="level2">
 <h2 class="anchored" data-anchor-id="tool-dispatcher-and-ask-loop">Tool dispatcher and ask() loop</h2>
-<div id="aaa22718" class="cell">
+<div id="aaa22718" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.210858+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.214615+00:00&quot;,&quot;total&quot;:0.003758965999999475}}" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test: dispatch_tool validates args via Pydantic and routes correctly</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> tempfile <span class="im">import</span> TemporaryDirectory</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -566,7 +570,7 @@ __pydantic_private__: Values of private attributes set on the model instance.</c
 <pre><code>ok</code></pre>
 </div>
 </div>
-<div id="3f435f79" class="cell">
+<div id="3f435f79" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.214708+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.221123+00:00&quot;,&quot;total&quot;:0.006418046999996818}}" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test: _to_jsonable handles BaseModel, list[BaseModel], nested dict, passthrough</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> yttoc.ask <span class="im">import</span> _to_jsonable</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> yttoc.core <span class="im">import</span> Segment</span>
@@ -601,7 +605,7 @@ __pydantic_private__: Values of private attributes set on the model instance.</c
 <pre><code>ok</code></pre>
 </div>
 </div>
-<div id="f0d702a1" class="cell">
+<div id="f0d702a1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.221223+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.223984+00:00&quot;,&quot;total&quot;:0.0027624850000051993}}" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test: dispatch_tool serializes list[Segment] handler result as list of {start,end,text} dicts</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> tempfile <span class="im">import</span> TemporaryDirectory</span>
@@ -632,19 +636,22 @@ __pydantic_private__: Values of private attributes set on the model instance.</c
 <pre><code>ok</code></pre>
 </div>
 </div>
+<div id="5899acbe" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.225617+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.230112+00:00&quot;,&quot;total&quot;:0.0044976620000056755}}" data-execution_count="19">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/ask.py#L155" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="ask" class="level3">
 <h3 class="anchored" data-anchor-id="ask">ask</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ask(</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    question:<span class="bu">str</span>, <span class="co"># Natural-language query</span></span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    video_ids:<span class="bu">list</span>, <span class="co"># Cached video IDs</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    video_ids:<span class="bu">list</span>[<span class="bu">str</span>], <span class="co"># Cached video IDs</span></span>
 <span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    model:<span class="bu">str</span><span class="op">=</span><span class="st">'gpt-4o'</span>, <span class="co"># LLM model</span></span>
 <span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>    max_iterations:<span class="bu">int</span><span class="op">=</span><span class="dv">20</span>, <span class="co"># Safety cap on tool-use loop</span></span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>    root:Path<span class="op">=</span><span class="va">None</span>, <span class="co"># Cache root directory</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>    root:pathlib.Path<span class="op">=</span><span class="va">None</span>, <span class="co"># Cache root directory</span></span>
 <span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>    verbose:<span class="bu">bool</span><span class="op">=</span><span class="va">False</span>, <span class="co"># Print tool calls to stderr</span></span>
-<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>AskResponse:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>__main__.AskResponse:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><em>Run a tool-use loop to answer a question about a video course.</em></p>
+</section>
+</div>
 <div id="f15978b5" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Integration test: ask() returns AskResponse with a real cached video</span></span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> yttoc.cache <span class="im">import</span> resolve_root</span>
@@ -655,23 +662,25 @@ __pydantic_private__: Values of private attributes set on the model instance.</c
 <span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Citations: </span><span class="sc">{</span>result<span class="sc">.</span>citations<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-</section>
 <section id="cli" class="level2">
 <h2 class="anchored" data-anchor-id="cli">CLI</h2>
+<div id="666aaa38" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.231300+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.234651+00:00&quot;,&quot;total&quot;:0.003352757000001816}}" data-execution_count="21">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/ask.py#L227" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="yttoc_ask" class="level3">
 <h3 class="anchored" data-anchor-id="yttoc_ask">yttoc_ask</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> yttoc_ask(</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    question:<span class="bu">str</span>, <span class="co"># Natural-language query</span></span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    ids:Annotated, <span class="co"># Cached video IDs (1+ required)</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    ids:<span class="bu">str</span>, <span class="co"># Cached video IDs (1+ required)</span></span>
 <span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>    model:<span class="bu">str</span><span class="op">=</span><span class="st">'gpt-4o'</span>, <span class="co"># LLM model</span></span>
 <span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>    max_iterations:<span class="bu">int</span><span class="op">=</span><span class="dv">20</span>, <span class="co"># Safety cap on tool-use loop</span></span>
 <span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>    root:<span class="bu">str</span><span class="op">=</span><span class="va">None</span>, <span class="co"># Root cache directory</span></span>
 <span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>    verbose:<span class="bu">bool</span><span class="op">=</span><span class="va">False</span>, <span class="co"># Show tool-use trace on stderr</span></span>
 <span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><em>Answer a question about a video course using LLM tool use.</em></p>
-<div id="38e1e57d" class="cell">
+</section>
+</div>
+<div id="38e1e57d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.234731+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.237543+00:00&quot;,&quot;total&quot;:0.002813314000000844}}" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test: CLI signature parses question + 1+ positional ids and keeps docment help text</span></span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> fastcore.script <span class="im">import</span> anno_parser</span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> anno_parser(yttoc_ask.__wrapped__)</span>
@@ -684,7 +693,7 @@ __pydantic_private__: Values of private attributes set on the model instance.</c
 <pre><code>ok</code></pre>
 </div>
 </div>
-<div id="r5render01" class="cell">
+<div id="r5render01" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.237623+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.239277+00:00&quot;,&quot;total&quot;:0.0016549259999933952}}" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test: _render_ask_result returns answer + optional citations block</span></span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> yttoc.ask <span class="im">import</span> _render_ask_result, AskResponse, Citation, format_citations</span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
@@ -713,7 +722,6 @@ __pydantic_private__: Values of private attributes set on the model instance.</c
 </div>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->
@@ -795,7 +803,8 @@ __pydantic_private__: Values of private attributes set on the model instance.</c
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -804,8 +813,69 @@ __pydantic_private__: Values of private attributes set on the model instance.</c
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -819,6 +889,7 @@ __pydantic_private__: Values of private attributes set on the model instance.</c
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -981,44 +1052,54 @@ __pydantic_private__: Values of private attributes set on the model instance.</c
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1116,6 +1197,9 @@ __pydantic_private__: Values of private attributes set on the model instance.</c
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 

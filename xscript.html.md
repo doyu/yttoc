@@ -38,7 +38,7 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 ``` python
 def parse_xscript(
     path:str | pathlib.Path, # Path to SRT file
-)->list: # List of Segment objects
+)->list[yttoc.core.Segment]: # List of Segment objects
 ```
 
 *Parse SRT file into normalized xscript segments (dedup rolling-window

@@ -209,7 +209,7 @@ def fetch_video(
     url:str, # YouTube video URL
     info:dict | __main__._YtDlpInfo, # Result of get_video_info or validated subset
     root:str | pathlib.Path=None, # Root download directory (default: ~/.cache/yttoc)
-)->Path: # Path to video directory
+)->pathlib.Path: # Path to video directory
 ```
 
 *Save metadata and srt captions for one video in its original spoken

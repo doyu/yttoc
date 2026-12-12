@@ -23,7 +23,7 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 
 ``` python
 def dispatch_tool(
-    registry:dict, name:str, raw_args:str
+    registry:dict[str, __main__.ToolEntry], name:str, raw_args:str
 )->str:
 ```
 
@@ -38,8 +38,8 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 
 ``` python
 def openai_tools(
-    registry:dict
-)->list:
+    registry:dict[str, __main__.ToolEntry]
+)->list[dict[str, typing.Any]]:
 ```
 
 *Extract OpenAI tool schemas from a registry.*
@@ -53,8 +53,8 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 
 ``` python
 def make_tool(
-    name:str, description:str, args_model:type, handler:Callable
-)->ToolEntry:
+    name:str, description:str, args_model:type[pydantic.main.BaseModel], handler:Callable[..., Any]
+)->__main__.ToolEntry:
 ```
 
 *Bundle a tool’s schema, arg model, and handler into a ToolEntry.*
@@ -68,7 +68,7 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 
 ``` python
 def ToolEntry(
-    schema:dict, args_model:type, handler:Callable
+    schema:dict[str, typing.Any], args_model:type[pydantic.main.BaseModel], handler:Callable[..., Any]
 )->None:
 ```
 
@@ -265,8 +265,8 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 
 ``` python
 def build_registry(
-    root:Path
-)->dict:
+    root:pathlib.Path
+)->dict[str, __main__.ToolEntry]:
 ```
 
 *Build the tool registry with handlers bound to the given cache root.*
@@ -280,9 +280,9 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 
 ``` python
 def format_citations(
-    citations:list, # List of Citation objects
-    root:Path=None, # Cache root for summaries lookup
-)->list: # Formatted citation lines
+    citations:list[__main__.Citation], # List of Citation objects
+    root:pathlib.Path=None, # Cache root for summaries lookup
+)->list[str]: # Formatted citation lines
 ```
 
 *Resolve Citation objects into display lines with YouTube deep links.*
@@ -460,12 +460,12 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 ``` python
 def ask(
     question:str, # Natural-language query
-    video_ids:list, # Cached video IDs
+    video_ids:list[str], # Cached video IDs
     model:str='gpt-4o', # LLM model
     max_iterations:int=20, # Safety cap on tool-use loop
-    root:Path=None, # Cache root directory
+    root:pathlib.Path=None, # Cache root directory
     verbose:bool=False, # Print tool calls to stderr
-)->AskResponse:
+)->__main__.AskResponse:
 ```
 
 *Run a tool-use loop to answer a question about a video course.*
@@ -492,7 +492,7 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 ``` python
 def yttoc_ask(
     question:str, # Natural-language query
-    ids:Annotated, # Cached video IDs (1+ required)
+    ids:str, # Cached video IDs (1+ required)
     model:str='gpt-4o', # LLM model
     max_iterations:int=20, # Safety cap on tool-use loop
     root:str=None, # Root cache directory

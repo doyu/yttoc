@@ -170,9 +170,9 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 ``` python
 def generate_toc(
     video_id:str, # Exact video_id
-    root:Path=None, # Root cache directory
+    root:pathlib.Path=None, # Root cache directory
     refresh:bool=False, # Regenerate toc (and invalidate summaries) on success
-)->list: # List of NormalizedSection
+)->list[yttoc.core.NormalizedSection]: # List of NormalizedSection
 ```
 
 *Generate toc.json for a cached video. Returns sections list.*

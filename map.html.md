@@ -32,8 +32,8 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 
 ``` python
 def flatten_sections(
-    docs:list, # Lesson-tagged summaries
-)->list: # One FlattenedSection per section with video context
+    docs:list[tuple[int, yttoc.summarize.AssembledSummaries]], # Lesson-tagged summaries
+)->list[__main__.FlattenedSection]: # One FlattenedSection per section with video context
 ```
 
 *Flatten all docs into one section-level list with lesson/video metadata
@@ -48,9 +48,9 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 
 ``` python
 def load_summaries(
-    video_ids:list, # Ordered video ids (lesson 1, 2, ...)
-    root:Path, # Cache root dir
-)->list: # Lesson-tagged summaries
+    video_ids:list[str], # Ordered video ids (lesson 1, 2, ...)
+    root:pathlib.Path, # Cache root dir
+)->list[tuple[int, yttoc.summarize.AssembledSummaries]]: # Lesson-tagged summaries
 ```
 
 *Load each video’s summaries.json and pair with lesson number from list
@@ -81,7 +81,7 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 
 ``` python
 def render_map(
-    docs:list, # Lesson-tagged summaries
+    docs:list[tuple[int, yttoc.summarize.AssembledSummaries]], # Lesson-tagged summaries
     title:str='Course Learning Map', # Top-level heading
     min_topic_lessons:int=2, # Threshold for By Topic inclusion
 )->str: # Full Markdown document
@@ -98,7 +98,7 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 
 ``` python
 def render_by_keyword(
-    rows:list, # Flattened section rows
+    rows:list[__main__.FlattenedSection], # Flattened section rows
 )->str: # Markdown fragment
 ```
 
@@ -114,7 +114,7 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 
 ``` python
 def render_by_topic(
-    rows:list, # Flattened section rows
+    rows:list[__main__.FlattenedSection], # Flattened section rows
     min_lessons:int=2, # Minimum distinct lessons for inclusion
 )->str: # Markdown fragment
 ```
@@ -131,7 +131,7 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 
 ``` python
 def render_by_lecture(
-    docs:list, # Lesson-tagged summaries
+    docs:list[tuple[int, yttoc.summarize.AssembledSummaries]], # Lesson-tagged summaries
 )->str: # Markdown fragment
 ```
 
@@ -148,7 +148,7 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 
 ``` python
 def yttoc_map(
-    ids:Annotated, # Cached video IDs in lesson order (1+ required)
+    ids:str, # Cached video IDs in lesson order (1+ required)
     title:str='Course Learning Map', # Top-level heading
     root:str=None, # Root cache directory
     min_topic_lessons:int=2, # By Topic threshold (distinct lessons)

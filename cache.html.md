@@ -28,7 +28,7 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 def load_meta(
     video_id:str, # Exact video_id
     root:str | pathlib.Path | None=None, # Cache root override
-)->Meta: # Parsed Meta instance
+)->yttoc.core.Meta: # Parsed Meta instance
 ```
 
 *Load meta.json for one cached video.*
@@ -43,8 +43,8 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 ``` python
 def read_model(
     path:str | pathlib.Path, # JSON file path
-    model_cls:type, # Pydantic model class
-)->TModel: # Parsed model instance
+    model_cls:type[~TModel], # Pydantic model class
+)->~TModel: # Parsed model instance
 ```
 
 *Read a JSON file and validate it with the caller-provided Pydantic
@@ -61,7 +61,7 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 def first_srt_path(
     video_id:str, # Exact video_id
     root:str | pathlib.Path | None=None, # Cache root override
-)->Path: # First matching captions.*.srt path
+)->pathlib.Path: # First matching captions.*.srt path
 ```
 
 *Return the first cached SRT path for one video or raise if none exist.*
@@ -77,7 +77,7 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 def glob_srt(
     out_dir:str | pathlib.Path, # Directory to search
     pattern:str='captions.*.srt', # Glob pattern
-)->list: # Sorted matching paths
+)->list[pathlib.Path]: # Sorted matching paths
 ```
 
 *Find SRT files matching a glob pattern.*
@@ -93,7 +93,7 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 def summaries_path(
     video_id:str, # Exact video_id
     root:str | pathlib.Path | None=None, # Cache root override
-)->Path: # Path to summaries.json
+)->pathlib.Path: # Path to summaries.json
 ```
 
 *Return the path to summaries.json for one video.*
@@ -109,7 +109,7 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 def toc_path(
     video_id:str, # Exact video_id
     root:str | pathlib.Path | None=None, # Cache root override
-)->Path: # Path to toc.json
+)->pathlib.Path: # Path to toc.json
 ```
 
 *Return the path to toc.json for one video.*
@@ -125,7 +125,7 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 def meta_path(
     video_id:str, # Exact video_id
     root:str | pathlib.Path | None=None, # Cache root override
-)->Path: # Path to meta.json
+)->pathlib.Path: # Path to meta.json
 ```
 
 *Return the path to meta.json for one video.*
@@ -141,7 +141,7 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 def video_dir(
     video_id:str, # Exact video_id
     root:str | pathlib.Path | None=None, # Cache root override
-)->Path: # Video cache directory
+)->pathlib.Path: # Video cache directory
 ```
 
 *Return the cache directory for one video.*
@@ -156,7 +156,7 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 ``` python
 def resolve_root(
     root:str | pathlib.Path | None=None, # Explicit root override
-)->Path: # Resolved cache root
+)->pathlib.Path: # Resolved cache root
 ```
 
 *Return the effective cache root as a Path.*
@@ -187,7 +187,7 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 ``` python
 def write_model(
     path:str | pathlib.Path, # Destination JSON file path
-    model:BaseModel, # Pydantic model instance to persist
+    model:pydantic.main.BaseModel, # Pydantic model instance to persist
 )->None:
 ```
 

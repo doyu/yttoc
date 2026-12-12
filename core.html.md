@@ -12,7 +12,7 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 
 ``` python
 def format_toc_line(
-    section:NormalizedSection, # NormalizedSection or subclass (AssembledSection, FlattenedSection)
+    section:__main__.NormalizedSection, # NormalizedSection or subclass (AssembledSection, FlattenedSection)
     url:str='', # webpage_url for &t= deep link (omit when empty)
 )->str: # Formatted line
 ```
@@ -28,10 +28,10 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 
 ``` python
 def slice_segments(
-    segments:list, # List of Segment
+    segments:list[__main__.Segment], # List of Segment
     start:int, # Section start in seconds
     end:int, # Section end in seconds
-)->list: # Segments within [start, end)
+)->list[__main__.Segment]: # Segments within [start, end)
 ```
 
 *Return segments with start time inside \[start, end).*
@@ -45,7 +45,7 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 
 ``` python
 def format_header(
-    meta:Meta, # Meta or duck-typed equivalent (title/channel/duration/upload_date)
+    meta:__main__.Meta, # Meta or duck-typed equivalent (title/channel/duration/upload_date)
 )->str: # Formatted header string
 ```
 

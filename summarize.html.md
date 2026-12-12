@@ -334,9 +334,9 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 ``` python
 def generate_summaries(
     video_id:str, # Exact video_id
-    root:Path=None, # Root cache directory
+    root:pathlib.Path=None, # Root cache directory
     refresh:bool=False, # Regenerate summaries on success
-)->AssembledSummaries: # Parsed AssembledSummaries instance
+)->yttoc.summarize.AssembledSummaries: # Parsed AssembledSummaries instance
 ```
 
 *Generate summaries.json for a cached video. Returns parsed
@@ -594,7 +594,7 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 ``` python
 def get_summaries(
     video_id:str, # Exact video_id
-    root:Path=None, # Root cache directory (default: ~/.cache/yttoc)
+    root:pathlib.Path=None, # Root cache directory (default: ~/.cache/yttoc)
 )->yttoc.summarize.AssembledSummaries | dict: # Parsed AssembledSummaries or {"error": "..."}
 ```
 
