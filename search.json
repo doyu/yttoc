@@ -164,7 +164,7 @@
     "href": "llm.html",
     "title": "llm",
     "section": "",
-    "text": "This helper removes the duplicated OpenAI structured-output boilerplate used by toc.py and summarize.py.\nIt intentionally supports only the current shape: one prompt in, one structured Pydantic result out.\n\n\nsource\n\n\ndef generate_structured(\n    prompt:str, # Full user prompt\n    response_model:type[~TModel], # Pydantic response model\n    *, model:str='gpt-5.4', # OpenAI model name\n    client:Any=None, # Optional prebuilt OpenAI-compatible client for tests\n)-&gt;~TModel: # Parsed response model instance\nCall OpenAI structured output in strict mode and return the parsed Pydantic model.",
+    "text": "This helper removes the duplicated OpenAI structured-output boilerplate used by toc.py and summarize.py.\nIt intentionally supports only the current shape: one prompt in, one structured Pydantic result out.\nBackend: codex exec (ChatGPT login) by default; set YTTOC_LLM=openai to use the OpenAI API.",
     "crumbs": [
       "llm"
     ]
@@ -174,17 +174,27 @@
     "href": "llm.html#design",
     "title": "llm",
     "section": "",
-    "text": "This helper removes the duplicated OpenAI structured-output boilerplate used by toc.py and summarize.py.\nIt intentionally supports only the current shape: one prompt in, one structured Pydantic result out.\n\n\nsource\n\n\ndef generate_structured(\n    prompt:str, # Full user prompt\n    response_model:type[~TModel], # Pydantic response model\n    *, model:str='gpt-5.4', # OpenAI model name\n    client:Any=None, # Optional prebuilt OpenAI-compatible client for tests\n)-&gt;~TModel: # Parsed response model instance\nCall OpenAI structured output in strict mode and return the parsed Pydantic model.",
+    "text": "This helper removes the duplicated OpenAI structured-output boilerplate used by toc.py and summarize.py.\nIt intentionally supports only the current shape: one prompt in, one structured Pydantic result out.\nBackend: codex exec (ChatGPT login) by default; set YTTOC_LLM=openai to use the OpenAI API.",
     "crumbs": [
       "llm"
     ]
   },
   {
-    "objectID": "llm.html#tests",
-    "href": "llm.html#tests",
+    "objectID": "llm.html#codex_structured",
+    "href": "llm.html#codex_structured",
     "title": "llm",
-    "section": "Tests",
-    "text": "Tests\n\nfrom pydantic import BaseModel\n\nclass _ToyResult(BaseModel):\n    answer: str\n\nclass _FakeCompletions:\n    \"Fake .parse() — strict mode returns an already-parsed model on .message.parsed.\"\n    def __init__(self, parsed):\n        self.kw = None\n        self.parsed = parsed\n    def parse(self, **kw):\n        self.kw = kw\n        parsed = self.parsed\n        class _Message:\n            pass\n        _Message.parsed = parsed\n        class _Choice:\n            message = _Message()\n        class _Response:\n            choices = [_Choice()]\n        return _Response()\n\nclass _FakeChat:\n    def __init__(self, parsed):\n        self.completions = _FakeCompletions(parsed)\n\nclass _FakeClient:\n    def __init__(self, parsed):\n        self.chat = _FakeChat(parsed)\n\nclient = _FakeClient(_ToyResult(answer='ok'))\nresult = generate_structured('hello', _ToyResult, model='gpt-test', client=client)\nassert result == _ToyResult(answer='ok')\nassert client.chat.completions.kw['model'] == 'gpt-test'\nassert client.chat.completions.kw['messages'] == [{'role': 'user', 'content': 'hello'}]\n# The Pydantic model class is passed directly as response_format (strict mode).\nassert client.chat.completions.kw['response_format'] is _ToyResult\nprint('ok')\n\nok",
+    "section": "_codex_structured",
+    "text": "_codex_structured\nRuns codex exec (ChatGPT login, no API credit) with the model’s strict JSON schema and parses the last message.\n\nfrom pydantic import BaseModel\n\nclass _ToyResult(BaseModel):\n    answer: str\n\ndef _fake_run(cmd, **kw):\n    _fake_run.cmd, _fake_run.kw = cmd, kw\n    _fake_run.schema = json.loads(Path(cmd[cmd.index('--output-schema') + 1]).read_text())\n    Path(cmd[cmd.index('-o') + 1]).write_text('{\"answer\": \"ok\"}')\n\nassert _codex_structured('hello', _ToyResult, run=_fake_run) == _ToyResult(answer='ok')\nassert _fake_run.cmd[:2] == ['codex', 'exec'] and _fake_run.cmd[-1] == '-'\nassert _fake_run.kw['input'] == 'hello'\nassert _fake_run.schema['additionalProperties'] is False\nprint('ok')\n\nok",
+    "crumbs": [
+      "llm"
+    ]
+  },
+  {
+    "objectID": "llm.html#generate_structured",
+    "href": "llm.html#generate_structured",
+    "title": "llm",
+    "section": "generate_structured",
+    "text": "generate_structured\n\n\nsource\n\ngenerate_structured\ndef generate_structured(\n    prompt:str, # Full user prompt\n    response_model:type[~TModel], # Pydantic response model\n    *, model:str='gpt-5.4', # OpenAI model name (ignored by codex)\n    client:Any=None, # Optional prebuilt OpenAI-compatible client for tests\n)-&gt;~TModel: # Parsed response model instance\nReturn a structured result via codex CLI, or OpenAI API when YTTOC_LLM=openai or client is given.\n\n\n\nclass _FakeCompletions:\n    \"Fake .parse() — strict mode returns an already-parsed model on .message.parsed.\"\n    def __init__(self, parsed):\n        self.kw = None\n        self.parsed = parsed\n    def parse(self, **kw):\n        self.kw = kw\n        parsed = self.parsed\n        class _Message:\n            pass\n        _Message.parsed = parsed\n        class _Choice:\n            message = _Message()\n        class _Response:\n            choices = [_Choice()]\n        return _Response()\n\nclass _FakeChat:\n    def __init__(self, parsed):\n        self.completions = _FakeCompletions(parsed)\n\nclass _FakeClient:\n    def __init__(self, parsed):\n        self.chat = _FakeChat(parsed)\n\nclient = _FakeClient(_ToyResult(answer='ok'))\nresult = generate_structured('hello', _ToyResult, model='gpt-test', client=client)\nassert result == _ToyResult(answer='ok')\nassert client.chat.completions.kw['model'] == 'gpt-test'\nassert client.chat.completions.kw['messages'] == [{'role': 'user', 'content': 'hello'}]\n# The Pydantic model class is passed directly as response_format (strict mode).\nassert client.chat.completions.kw['response_format'] is _ToyResult\nprint('ok')\n\n# Default backend (YTTOC_LLM unset) is codex.\n_orig_codex = _codex_structured\n_codex_structured = lambda prompt, response_model: response_model(answer='via codex')\n_saved = os.environ.pop('YTTOC_LLM', None)\ntry:\n    assert generate_structured('hello', _ToyResult) == _ToyResult(answer='via codex')\nfinally:\n    _codex_structured = _orig_codex\n    if _saved is not None: os.environ['YTTOC_LLM'] = _saved\nprint('ok')",
     "crumbs": [
       "llm"
     ]
@@ -274,7 +284,7 @@
     "href": "index.html#usage",
     "title": "yttoc",
     "section": "Usage",
-    "text": "Usage\n\nInstallation\npip install git+https://github.com/doyu/yttoc.git\nRequirements: - Python 3.9+ - yt-dlp (installed automatically) - OPENAI_API_KEY environment variable set (for yttoc-toc and yttoc-sum)",
+    "text": "Usage\n\nInstallation\npip install git+https://github.com/doyu/yttoc.git\nRequirements: - Python 3.9+ - yt-dlp (installed automatically) - Codex CLI logged in with ChatGPT (codex login) for yttoc-toc and yttoc-sum; set YTTOC_LLM=openai to use OPENAI_API_KEY instead. yttoc-ask still needs OPENAI_API_KEY",
     "crumbs": [
       "yttoc"
     ]

@@ -263,7 +263,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="design">Design</h2>
 <p><code>yttoc-ask</code> is a read-only reasoning shell. It exposes 2 thin tools (<a href="https://doyu.github.io/yttoc/summarize.html#get_summaries"><code>get_summaries</code></a>, <a href="https://doyu.github.io/yttoc/xscript.html#get_xscript_range"><code>get_xscript_range</code></a>) to an LLM via the OpenAI Responses API. The LLM decides what to fetch. Python only formats output.</p>
 <p>See <code>docs/superpowers/specs/2026-04-16-yttoc-ask-design.md</code> for full design rationale.</p>
-<div id="7a83b95d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.168027+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.174224+00:00&quot;,&quot;total&quot;:0.006199922000000413}}" data-execution_count="3">
+<div id="d9178e8d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.575603+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.581680+00:00&quot;,&quot;total&quot;:0.006078729999984489}}" data-execution_count="3">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/ask.py#L82" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="dispatch_tool" class="level3">
@@ -274,7 +274,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><em>Validate args via Pydantic, call handler, return JSON result.</em></p>
 </section>
 </div>
-<div id="6f27c159" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.174318+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.177759+00:00&quot;,&quot;total&quot;:0.0034437090000025705}}" data-execution_count="4">
+<div id="9c436c45" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.581755+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.584539+00:00&quot;,&quot;total&quot;:0.0027855290000218247}}" data-execution_count="4">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/ask.py#L71" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="openai_tools" class="level3">
@@ -285,7 +285,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><em>Extract OpenAI tool schemas from a registry.</em></p>
 </section>
 </div>
-<div id="d4e8c330" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.177871+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.181340+00:00&quot;,&quot;total&quot;:0.0034717480000026057}}" data-execution_count="5">
+<div id="ece0d1d7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.584603+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.587590+00:00&quot;,&quot;total&quot;:0.00298813000000564}}" data-execution_count="5">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/ask.py#L53" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="make_tool" class="level3">
@@ -296,7 +296,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><em>Bundle a tool’s schema, arg model, and handler into a ToolEntry.</em></p>
 </section>
 </div>
-<div id="2015493d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.181426+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.184245+00:00&quot;,&quot;total&quot;:0.0028217589999997017}}" data-execution_count="6">
+<div id="c4808410" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.587651+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.590102+00:00&quot;,&quot;total&quot;:0.0024545690000081777}}" data-execution_count="6">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/ask.py#L47" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="toolentry" class="level3">
@@ -307,7 +307,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><em>One tool in the registry — like a C struct bundling schema + handler.</em></p>
 </section>
 </div>
-<div id="6f67a334" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.184332+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.187928+00:00&quot;,&quot;total&quot;:0.0035993429999976456}}" data-execution_count="7">
+<div id="d4971965" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.590172+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.593400+00:00&quot;,&quot;total&quot;:0.0032299279999961072}}" data-execution_count="7">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/ask.py#L39" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="askresponse" class="level3">
@@ -342,7 +342,7 @@ __pydantic_fields_set__: The names of fields explicitly set during instantiation
 __pydantic_private__: Values of private attributes set on the model instance.</code></pre>
 </section>
 </div>
-<div id="57640142" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.188024+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.191682+00:00&quot;,&quot;total&quot;:0.003660772000003476}}" data-execution_count="8">
+<div id="af50f42c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.593473+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.596711+00:00&quot;,&quot;total&quot;:0.00323983200001976}}" data-execution_count="8">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/ask.py#L35" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="citation" class="level3">
@@ -377,7 +377,7 @@ __pydantic_fields_set__: The names of fields explicitly set during instantiation
 __pydantic_private__: Values of private attributes set on the model instance.</code></pre>
 </section>
 </div>
-<div id="53c84780" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.191798+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.195404+00:00&quot;,&quot;total&quot;:0.0036073579999964522}}" data-execution_count="9">
+<div id="add8a46c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.596788+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.600004+00:00&quot;,&quot;total&quot;:0.0032182400000237976}}" data-execution_count="9">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/ask.py#L28" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="getxscriptrangeargs" class="level3">
@@ -412,7 +412,7 @@ __pydantic_fields_set__: The names of fields explicitly set during instantiation
 __pydantic_private__: Values of private attributes set on the model instance.</code></pre>
 </section>
 </div>
-<div id="28b4014f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.195502+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.199076+00:00&quot;,&quot;total&quot;:0.003575933000000475}}" data-execution_count="10">
+<div id="84b219e6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.600074+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.603262+00:00&quot;,&quot;total&quot;:0.003190298999982133}}" data-execution_count="10">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/ask.py#L25" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="getsummariesargs" class="level3">
@@ -450,7 +450,7 @@ __pydantic_private__: Values of private attributes set on the model instance.</c
 </section>
 <section id="format_citations" class="level2">
 <h2 class="anchored" data-anchor-id="format_citations">format_citations</h2>
-<div id="65d21376" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.201192+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.204446+00:00&quot;,&quot;total&quot;:0.003256167000003529}}" data-execution_count="12">
+<div id="f80cda66" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.605328+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.608344+00:00&quot;,&quot;total&quot;:0.0030175619999965875}}" data-execution_count="12">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/ask.py#L134" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="build_registry" class="level3">
@@ -461,7 +461,7 @@ __pydantic_private__: Values of private attributes set on the model instance.</c
 <p><em>Build the tool registry with handlers bound to the given cache root.</em></p>
 </section>
 </div>
-<div id="692fbbef" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.204530+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.208317+00:00&quot;,&quot;total&quot;:0.003788888999999074}}" data-execution_count="13">
+<div id="83ed7544" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.608403+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.611879+00:00&quot;,&quot;total&quot;:0.0034778560000177094}}" data-execution_count="13">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/ask.py#L111" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="format_citations-1" class="level3">
@@ -473,7 +473,7 @@ __pydantic_private__: Values of private attributes set on the model instance.</c
 <p><em>Resolve Citation objects into display lines with YouTube deep links.</em></p>
 </section>
 </div>
-<div id="4ba2cc03" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.208417+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.210579+00:00&quot;,&quot;total&quot;:0.0021640570000016623}}" data-execution_count="14">
+<div id="4ba2cc03" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.611968+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.613923+00:00&quot;,&quot;total&quot;:0.0019585529999801565}}" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test: format_citations resolves Citation objects to display string</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> tempfile <span class="im">import</span> TemporaryDirectory</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -530,7 +530,7 @@ __pydantic_private__: Values of private attributes set on the model instance.</c
 </section>
 <section id="tool-dispatcher-and-ask-loop" class="level2">
 <h2 class="anchored" data-anchor-id="tool-dispatcher-and-ask-loop">Tool dispatcher and ask() loop</h2>
-<div id="aaa22718" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.210858+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.214615+00:00&quot;,&quot;total&quot;:0.003758965999999475}}" data-execution_count="15">
+<div id="aaa22718" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.614222+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.617145+00:00&quot;,&quot;total&quot;:0.00292559600001141}}" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test: dispatch_tool validates args via Pydantic and routes correctly</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> tempfile <span class="im">import</span> TemporaryDirectory</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -570,7 +570,7 @@ __pydantic_private__: Values of private attributes set on the model instance.</c
 <pre><code>ok</code></pre>
 </div>
 </div>
-<div id="3f435f79" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.214708+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.221123+00:00&quot;,&quot;total&quot;:0.006418046999996818}}" data-execution_count="16">
+<div id="3f435f79" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.617234+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.622876+00:00&quot;,&quot;total&quot;:0.005644557000010764}}" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test: _to_jsonable handles BaseModel, list[BaseModel], nested dict, passthrough</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> yttoc.ask <span class="im">import</span> _to_jsonable</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> yttoc.core <span class="im">import</span> Segment</span>
@@ -605,7 +605,7 @@ __pydantic_private__: Values of private attributes set on the model instance.</c
 <pre><code>ok</code></pre>
 </div>
 </div>
-<div id="f0d702a1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.221223+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.223984+00:00&quot;,&quot;total&quot;:0.0027624850000051993}}" data-execution_count="17">
+<div id="f0d702a1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.622960+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.625021+00:00&quot;,&quot;total&quot;:0.0020642300000019986}}" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test: dispatch_tool serializes list[Segment] handler result as list of {start,end,text} dicts</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> tempfile <span class="im">import</span> TemporaryDirectory</span>
@@ -636,7 +636,7 @@ __pydantic_private__: Values of private attributes set on the model instance.</c
 <pre><code>ok</code></pre>
 </div>
 </div>
-<div id="5899acbe" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.225617+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.230112+00:00&quot;,&quot;total&quot;:0.0044976620000056755}}" data-execution_count="19">
+<div id="eef7850e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.626566+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.630652+00:00&quot;,&quot;total&quot;:0.004088160000009111}}" data-execution_count="19">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/ask.py#L155" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="ask" class="level3">
@@ -664,7 +664,7 @@ __pydantic_private__: Values of private attributes set on the model instance.</c
 </section>
 <section id="cli" class="level2">
 <h2 class="anchored" data-anchor-id="cli">CLI</h2>
-<div id="666aaa38" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.231300+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.234651+00:00&quot;,&quot;total&quot;:0.003352757000001816}}" data-execution_count="21">
+<div id="36e83787" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.631747+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.634648+00:00&quot;,&quot;total&quot;:0.002901851999979499}}" data-execution_count="21">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/ask.py#L227" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="yttoc_ask" class="level3">
@@ -680,7 +680,7 @@ __pydantic_private__: Values of private attributes set on the model instance.</c
 <p><em>Answer a question about a video course using LLM tool use.</em></p>
 </section>
 </div>
-<div id="38e1e57d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.234731+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.237543+00:00&quot;,&quot;total&quot;:0.002813314000000844}}" data-execution_count="22">
+<div id="38e1e57d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.634724+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.636973+00:00&quot;,&quot;total&quot;:0.0022526289999973415}}" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test: CLI signature parses question + 1+ positional ids and keeps docment help text</span></span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> fastcore.script <span class="im">import</span> anno_parser</span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> anno_parser(yttoc_ask.__wrapped__)</span>
@@ -693,7 +693,7 @@ __pydantic_private__: Values of private attributes set on the model instance.</c
 <pre><code>ok</code></pre>
 </div>
 </div>
-<div id="r5render01" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.237623+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.239277+00:00&quot;,&quot;total&quot;:0.0016549259999933952}}" data-execution_count="23">
+<div id="r5render01" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.637060+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.638280+00:00&quot;,&quot;total&quot;:0.0012257669999939935}}" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test: _render_ask_result returns answer + optional citations block</span></span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> yttoc.ask <span class="im">import</span> _render_ask_result, AskResponse, Citation, format_citations</span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>

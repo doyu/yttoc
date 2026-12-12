@@ -283,7 +283,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="modularize" class="level2">
 <h2 class="anchored" data-anchor-id="modularize">Modularize</h2>
-<div id="vcljbltw9ym" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.699417+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.701489+00:00&quot;,&quot;total&quot;:0.0020744629999995823}}" data-execution_count="3">
+<div id="vcljbltw9ym" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.153935+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.155791+00:00&quot;,&quot;total&quot;:0.0018584750000059103}}" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test: helpers</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pydantic <span class="im">import</span> ValidationError</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -370,7 +370,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'ok'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="8017ed16" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.701851+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.704048+00:00&quot;,&quot;total&quot;:0.0021990979999984006}}" data-execution_count="4">
+<div id="8017ed16" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.156182+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.158315+00:00&quot;,&quot;total&quot;:0.002135654999989356}}" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test: _download_srt keeps stdout clean (no yt-dlp progress leak, no network)</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Regression: vid=$(yttoc-fetch &lt;url&gt;) must capture only the video_id. yt-dlp's</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 'quiet' does not silence the download progress bar — 'noprogress' does.</span></span>
@@ -410,7 +410,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>ok</code></pre>
 </div>
 </div>
-<div id="85081d6a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.704616+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.709825+00:00&quot;,&quot;total&quot;:0.005212217999996938}}" data-execution_count="6">
+<div id="8da89d41" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.158847+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.163621+00:00&quot;,&quot;total&quot;:0.004775869000013699}}" data-execution_count="6">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/fetch.py#L110" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="get_video_info" class="level3">
@@ -429,7 +429,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> info[<span class="st">'id'</span>] <span class="op">==</span> <span class="st">'kwSVtQ7dziU'</span></span>
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'ok'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="8c3aa3dc" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.710829+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.714287+00:00&quot;,&quot;total&quot;:0.003460271000001569}}" data-execution_count="8">
+<div id="95210c54" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.164485+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.167550+00:00&quot;,&quot;total&quot;:0.003066566000001103}}" data-execution_count="8">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/fetch.py#L117" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="fetch_video" class="level3">
@@ -465,7 +465,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="cli" class="level2">
 <h2 class="anchored" data-anchor-id="cli">CLI</h2>
-<div id="d6f4b9c3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.714945+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.717929+00:00&quot;,&quot;total&quot;:0.0029849279999965006}}" data-execution_count="10">
+<div id="78c8b189" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.168129+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.170668+00:00&quot;,&quot;total&quot;:0.0025409670000158258}}" data-execution_count="10">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/fetch.py#L142" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="yttoc_fetch" class="level3">
@@ -484,7 +484,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> _fmt_duration(<span class="dv">0</span>) <span class="op">==</span> <span class="st">'0:00'</span></span>
 <span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'ok'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="8c5cddd0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.719811+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.723396+00:00&quot;,&quot;total&quot;:0.0035861980000007065}}" data-execution_count="13">
+<div id="f3f6182c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.172327+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.175430+00:00&quot;,&quot;total&quot;:0.0031042409999884057}}" data-execution_count="13">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/fetch.py#L167" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="yttoc_list" class="level3">
@@ -495,7 +495,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><em>List cached videos sorted by last used.</em></p>
 </section>
 </div>
-<div id="6051a34b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.723496+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.727628+00:00&quot;,&quot;total&quot;:0.0041342489999962595}}" data-execution_count="14">
+<div id="6051a34b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.175513+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.179993+00:00&quot;,&quot;total&quot;:0.004484716999996863}}" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test: yttoc_list cache-walking (ordering, filtering, lang recovery)</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> io, contextlib</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> tempfile <span class="im">import</span> TemporaryDirectory</span>
@@ -562,7 +562,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>ok</code></pre>
 </div>
 </div>
-<div id="a1b2c3d4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.727710+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.729334+00:00&quot;,&quot;total&quot;:0.0016256390000037868}}" data-execution_count="15">
+<div id="a1b2c3d4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.180105+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.181557+00:00&quot;,&quot;total&quot;:0.001455278000008775}}" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test: yttoc_list rejects a corrupted meta.json (invalid caption type)</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> io, contextlib</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> tempfile <span class="im">import</span> TemporaryDirectory</span>
@@ -591,7 +591,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>ok</code></pre>
 </div>
 </div>
-<div id="r4render01" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.729412+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.733834+00:00&quot;,&quot;total&quot;:0.004424466000003235}}" data-execution_count="16">
+<div id="r4render01" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.181631+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.185817+00:00&quot;,&quot;total&quot;:0.004189700000011953}}" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test: _render_list returns formatted lines with no stdout capture</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> yttoc.fetch <span class="im">import</span> _render_list</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> yttoc.core <span class="im">import</span> Meta</span>
@@ -625,7 +625,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>ok</code></pre>
 </div>
 </div>
-<div id="d40bb3e6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.733916+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.737569+00:00&quot;,&quot;total&quot;:0.0036551179999975147}}" data-execution_count="17">
+<div id="d40bb3e6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.185906+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.189438+00:00&quot;,&quot;total&quot;:0.0035343989999887526}}" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test: fetch_video cache hit with existing captions</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> tempfile <span class="im">import</span> TemporaryDirectory</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> TemporaryDirectory() <span class="im">as</span> d:</span>

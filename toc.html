@@ -264,7 +264,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Pipeline:</strong> 1. <code>_build_toc_prompt(segments, meta)</code> — build prompt from xscript segments 2. <code>_call_llm(prompt)</code> — call OpenAI gpt-5.4, return raw <code>[{title, start}]</code> 3. <code>_normalize_sections(raw, duration)</code> — add path/end, sort, dedup, validate 4. Write <code>toc.json</code> to cache dir</p>
 <p><strong>toc.json format:</strong></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">"sections"</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span><span class="dt">"path"</span><span class="fu">:</span> <span class="st">"1"</span><span class="fu">,</span> <span class="dt">"title"</span><span class="fu">:</span> <span class="st">"Introduction"</span><span class="fu">,</span> <span class="dt">"start"</span><span class="fu">:</span> <span class="dv">0</span><span class="fu">,</span> <span class="dt">"end"</span><span class="fu">:</span> <span class="dv">750</span><span class="fu">}</span><span class="ot">]</span><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="c2aa73fa" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.880364+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.885366+00:00&quot;,&quot;total&quot;:0.00500404600000337}}" data-execution_count="4">
+<div id="86cc9509" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.325107+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.329604+00:00&quot;,&quot;total&quot;:0.004499178999992637}}" data-execution_count="4">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/toc.py#L82" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="tocllmresult" class="level3">
@@ -275,7 +275,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><em>Structured output from the TOC generation LLM call.</em></p>
 </section>
 </div>
-<div id="4fdd1801" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.885455+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.888743+00:00&quot;,&quot;total&quot;:0.0032898310000035735}}" data-execution_count="5">
+<div id="27d2ce22" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.329669+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.332521+00:00&quot;,&quot;total&quot;:0.0028539299999863488}}" data-execution_count="5">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/toc.py#L77" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="rawtocsection" class="level3">
@@ -289,7 +289,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="tests" class="level2">
 <h2 class="anchored" data-anchor-id="tests">Tests</h2>
-<div id="b1000007" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.888890+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.890367+00:00&quot;,&quot;total&quot;:0.0014778609999979153}}" data-execution_count="6">
+<div id="b1000007" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.332613+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.333593+00:00&quot;,&quot;total&quot;:0.0009824660000106178}}" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test 1: basic — adds path and computes end from next start; last end = duration</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> yttoc.toc <span class="im">import</span> RawTocSection</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> yttoc.core <span class="im">import</span> NormalizedSection</span>
@@ -306,7 +306,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>ok</code></pre>
 </div>
 </div>
-<div id="b1000008" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.890445+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.891360+00:00&quot;,&quot;total&quot;:0.0009156630000006771}}" data-execution_count="7">
+<div id="b1000008" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.333662+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.334212+00:00&quot;,&quot;total&quot;:0.000552999999996473}}" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test 2: sorts by start ascending</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> yttoc.toc <span class="im">import</span> RawTocSection</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>raw <span class="op">=</span> [RawTocSection(title<span class="op">=</span><span class="st">'B'</span>, start<span class="op">=</span><span class="dv">300</span>), RawTocSection(title<span class="op">=</span><span class="st">'A'</span>, start<span class="op">=</span><span class="dv">0</span>)]</span>
@@ -318,7 +318,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>ok</code></pre>
 </div>
 </div>
-<div id="b1000009" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.891435+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.892452+00:00&quot;,&quot;total&quot;:0.0010190870000030827}}" data-execution_count="8">
+<div id="b1000009" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.334287+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.334847+00:00&quot;,&quot;total&quot;:0.0005621829999995498}}" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test 3: removes duplicate starts (keeps first occurrence after sort)</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> yttoc.toc <span class="im">import</span> RawTocSection</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>raw <span class="op">=</span> [RawTocSection(title<span class="op">=</span><span class="st">'A'</span>, start<span class="op">=</span><span class="dv">0</span>),</span>
@@ -333,7 +333,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>ok</code></pre>
 </div>
 </div>
-<div id="b1000010" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.892525+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.893415+00:00&quot;,&quot;total&quot;:0.0008917580000016301}}" data-execution_count="9">
+<div id="b1000010" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.334916+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.335428+00:00&quot;,&quot;total&quot;:0.0005135609999911139}}" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test 4: fixes first section start to 0 if not already</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> yttoc.toc <span class="im">import</span> RawTocSection</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>raw <span class="op">=</span> [RawTocSection(title<span class="op">=</span><span class="st">'Late start'</span>, start<span class="op">=</span><span class="dv">30</span>), RawTocSection(title<span class="op">=</span><span class="st">'Next'</span>, start<span class="op">=</span><span class="dv">300</span>)]</span>
@@ -354,7 +354,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">pass</span></span>
 <span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'ok'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="2b1e3214" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.893533+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.894942+00:00&quot;,&quot;total&quot;:0.001411064999999212}}" data-execution_count="10">
+<div id="2b1e3214" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.335543+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.336334+00:00&quot;,&quot;total&quot;:0.0007935759999782022}}" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> yttoc.core <span class="im">import</span> Segment, Meta</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datetime <span class="im">import</span> datetime, timezone</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Test 6: _build_toc_prompt includes transcript and meta context</span></span>
@@ -381,7 +381,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="cli" class="level2">
 <h2 class="anchored" data-anchor-id="cli">CLI</h2>
-<div id="aafcff47" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.897181+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.900424+00:00&quot;,&quot;total&quot;:0.0032456879999998023}}" data-execution_count="12">
+<div id="7bae1802" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.338313+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.341248+00:00&quot;,&quot;total&quot;:0.0029365020000113873}}" data-execution_count="12">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/toc.py#L145" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="yttoc_toc" class="level3">
@@ -394,7 +394,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><em>Generate and display Table of Contents for a cached video.</em></p>
 </section>
 </div>
-<div id="a26d5c8f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.900515+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.904424+00:00&quot;,&quot;total&quot;:0.003911039000001892}}" data-execution_count="13">
+<div id="40774fe0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.341311+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.344681+00:00&quot;,&quot;total&quot;:0.003372478999978057}}" data-execution_count="13">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/toc.py#L100" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="generate_toc" class="level3">
@@ -407,7 +407,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><em>Generate toc.json for a cached video. Returns sections list.</em></p>
 </section>
 </div>
-<div id="971d3b0c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.904510+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.906927+00:00&quot;,&quot;total&quot;:0.0024195220000038375}}" data-execution_count="14">
+<div id="971d3b0c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.344765+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.346547+00:00&quot;,&quot;total&quot;:0.0017848459999925126}}" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test 7: generate_toc returns cached toc.json without calling LLM</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> tempfile <span class="im">import</span> TemporaryDirectory</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> io, contextlib</span>
@@ -464,7 +464,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb19-25"><a href="#cb19-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="st">'&amp;t=300'</span> <span class="kw">in</span> out  <span class="co"># deep link</span></span>
 <span id="cb19-26"><a href="#cb19-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'ok'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="a1b2c3d4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.907183+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.908880+00:00&quot;,&quot;total&quot;:0.0016989870000045926}}" data-execution_count="15">
+<div id="a1b2c3d4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.346841+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.348407+00:00&quot;,&quot;total&quot;:0.0015679650000208767}}" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test 9: TocFile rejects a corrupted toc.json (negative start)</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> tempfile <span class="im">import</span> TemporaryDirectory</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pydantic <span class="im">import</span> ValidationError</span>
@@ -493,7 +493,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>ok</code></pre>
 </div>
 </div>
-<div id="e5f6a7b8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.908959+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.910931+00:00&quot;,&quot;total&quot;:0.00197419400000598}}" data-execution_count="16">
+<div id="e5f6a7b8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.348486+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.350338+00:00&quot;,&quot;total&quot;:0.001855379999994966}}" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test 10: generate_toc cache-hit returns list[NormalizedSection] with typed fields</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> tempfile <span class="im">import</span> TemporaryDirectory</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> yttoc.core <span class="im">import</span> NormalizedSection</span>
@@ -521,7 +521,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>ok</code></pre>
 </div>
 </div>
-<div id="fb027dea" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.911010+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.913140+00:00&quot;,&quot;total&quot;:0.002132282000005148}}" data-execution_count="17">
+<div id="fb027dea" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.350425+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.352380+00:00&quot;,&quot;total&quot;:0.0019578319999880023}}" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test 11: --refresh keeps old toc.json/summaries.json intact when LLM fails</span></span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> tempfile <span class="im">import</span> TemporaryDirectory</span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -559,7 +559,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>ok</code></pre>
 </div>
 </div>
-<div id="c1ab39b2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.913221+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.916072+00:00&quot;,&quot;total&quot;:0.0028540499999962776}}" data-execution_count="18">
+<div id="c1ab39b2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.352458+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.355264+00:00&quot;,&quot;total&quot;:0.002807992000015247}}" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test 12: successful --refresh replaces toc.json, then invalidates summaries.json</span></span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> yttoc.toc <span class="im">import</span> RawTocSection</span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -596,7 +596,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>Invalidated summaries.json (depends on toc)</code></pre>
 </div>
 </div>
-<div id="r2render01" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.916155+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.917271+00:00&quot;,&quot;total&quot;:0.0011183840000015266}}" data-execution_count="19">
+<div id="r2render01" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.355345+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.356341+00:00&quot;,&quot;total&quot;:0.0009987709999847993}}" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test: _render_toc returns header + blank + formatted section lines</span></span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> yttoc.toc <span class="im">import</span> _render_toc</span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> yttoc.core <span class="im">import</span> NormalizedSection, Meta</span>

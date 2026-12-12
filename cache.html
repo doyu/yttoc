@@ -262,7 +262,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>This module centralizes path construction and generic JSON→Pydantic loading for cached artifacts.</p>
 <p>It deliberately does <strong>not</strong> own refresh or invalidation policy. Those remain in stage modules like <code>toc.py</code> and <code>summarize.py</code>.</p>
 <p>It also does <strong>not</strong> import downstream models such as <a href="https://doyu.github.io/yttoc/core.html#tocfile"><code>TocFile</code></a> or <a href="https://doyu.github.io/yttoc/summarize.html#assembledsummaries"><code>AssembledSummaries</code></a>. Callers pass their own model class into <code>read_model(...)</code> to avoid circular imports.</p>
-<div id="4adf8b6d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.279337+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.283533+00:00&quot;,&quot;total&quot;:0.004198933999994381}}" data-execution_count="3">
+<div id="526513b7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.673437+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.677527+00:00&quot;,&quot;total&quot;:0.00409261600000832}}" data-execution_count="3">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/cache.py#L76" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="load_meta" class="level3">
@@ -274,7 +274,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><em>Load meta.json for one cached video.</em></p>
 </section>
 </div>
-<div id="9d1c35f8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.283627+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.286668+00:00&quot;,&quot;total&quot;:0.003043511999997861}}" data-execution_count="4">
+<div id="6b73abd6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.677597+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.680326+00:00&quot;,&quot;total&quot;:0.002730898000010029}}" data-execution_count="4">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/cache.py#L69" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="read_model" class="level3">
@@ -286,7 +286,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><em>Read a JSON file and validate it with the caller-provided Pydantic model class.</em></p>
 </section>
 </div>
-<div id="de07d1f0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.286755+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.289868+00:00&quot;,&quot;total&quot;:0.0031147970000020564}}" data-execution_count="5">
+<div id="49351021" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.680392+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.683058+00:00&quot;,&quot;total&quot;:0.0026682349999873622}}" data-execution_count="5">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/cache.py#L60" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="first_srt_path" class="level3">
@@ -298,7 +298,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><em>Return the first cached SRT path for one video or raise if none exist.</em></p>
 </section>
 </div>
-<div id="11fdffde" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.289939+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.292860+00:00&quot;,&quot;total&quot;:0.0029228180000018256}}" data-execution_count="6">
+<div id="6654ceb2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.683141+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.685691+00:00&quot;,&quot;total&quot;:0.0025509719999945446}}" data-execution_count="6">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/cache.py#L54" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="glob_srt" class="level3">
@@ -310,7 +310,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><em>Find SRT files matching a glob pattern.</em></p>
 </section>
 </div>
-<div id="7deb850a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.292931+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.295833+00:00&quot;,&quot;total&quot;:0.002903632999995409}}" data-execution_count="7">
+<div id="d571cda2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.685750+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.688301+00:00&quot;,&quot;total&quot;:0.002553204000008691}}" data-execution_count="7">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/cache.py#L48" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="summaries_path" class="level3">
@@ -322,7 +322,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><em>Return the path to summaries.json for one video.</em></p>
 </section>
 </div>
-<div id="29c16dc2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.295902+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.298776+00:00&quot;,&quot;total&quot;:0.002890258999997286}}" data-execution_count="8">
+<div id="47ce4083" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.688363+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.690863+00:00&quot;,&quot;total&quot;:0.002501408000000538}}" data-execution_count="8">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/cache.py#L42" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="toc_path" class="level3">
@@ -334,7 +334,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><em>Return the path to toc.json for one video.</em></p>
 </section>
 </div>
-<div id="33d876d8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.298860+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.301800+00:00&quot;,&quot;total&quot;:0.002941842000005579}}" data-execution_count="9">
+<div id="4484dd0f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.690917+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.693454+00:00&quot;,&quot;total&quot;:0.0025380319999896983}}" data-execution_count="9">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/cache.py#L36" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="meta_path" class="level3">
@@ -346,7 +346,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><em>Return the path to meta.json for one video.</em></p>
 </section>
 </div>
-<div id="9e051763" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.301875+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.304814+00:00&quot;,&quot;total&quot;:0.0029415610000000925}}" data-execution_count="10">
+<div id="9e70037c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.693507+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.696048+00:00&quot;,&quot;total&quot;:0.002544966999977305}}" data-execution_count="10">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/cache.py#L30" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="video_dir" class="level3">
@@ -358,7 +358,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><em>Return the cache directory for one video.</em></p>
 </section>
 </div>
-<div id="47f1f4b5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.304884+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.307725+00:00&quot;,&quot;total&quot;:0.00284290700000156}}" data-execution_count="11">
+<div id="13cec003" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.696154+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.698698+00:00&quot;,&quot;total&quot;:0.0025465539999913744}}" data-execution_count="11">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/cache.py#L25" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="resolve_root" class="level3">
@@ -369,7 +369,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><em>Return the effective cache root as a Path.</em></p>
 </section>
 </div>
-<div id="37087b83" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.308621+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.311672+00:00&quot;,&quot;total&quot;:0.003053489000002685}}" data-execution_count="13">
+<div id="211047d0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.699609+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.702237+00:00&quot;,&quot;total&quot;:0.002631471000000829}}" data-execution_count="13">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/cache.py#L93" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="touch_meta" class="level3">
@@ -381,7 +381,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><em>Bump last_used_at on meta.json for one cached video.</em></p>
 </section>
 </div>
-<div id="98d41657" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.311763+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.314867+00:00&quot;,&quot;total&quot;:0.0031058809999962023}}" data-execution_count="14">
+<div id="ffa44d7e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.702317+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.704973+00:00&quot;,&quot;total&quot;:0.0026582000000132666}}" data-execution_count="14">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/cache.py#L84" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="write_model" class="level3">
@@ -396,7 +396,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="tests" class="level2">
 <h2 class="anchored" data-anchor-id="tests">Tests</h2>
-<div id="g1000007" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.314957+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.316267+00:00&quot;,&quot;total&quot;:0.0013116490000015801}}" data-execution_count="15">
+<div id="g1000007" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.705099+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.706344+00:00&quot;,&quot;total&quot;:0.0012467170000149963}}" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> tempfile <span class="im">import</span> TemporaryDirectory</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> TemporaryDirectory() <span class="im">as</span> d:</span>
@@ -411,7 +411,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>ok</code></pre>
 </div>
 </div>
-<div id="g1000008" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.316346+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.318292+00:00&quot;,&quot;total&quot;:0.0019472539999938476}}" data-execution_count="16">
+<div id="g1000008" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.706420+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.708112+00:00&quot;,&quot;total&quot;:0.0016942620000008901}}" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> tempfile <span class="im">import</span> TemporaryDirectory</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> TemporaryDirectory() <span class="im">as</span> d:</span>
@@ -436,7 +436,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>ok</code></pre>
 </div>
 </div>
-<div id="g1000009" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.318369+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.320247+00:00&quot;,&quot;total&quot;:0.0018787919999994074}}" data-execution_count="17">
+<div id="g1000009" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.708185+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.709807+00:00&quot;,&quot;total&quot;:0.001624147999990555}}" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datetime <span class="im">import</span> datetime, timezone</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> tempfile <span class="im">import</span> TemporaryDirectory</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -459,7 +459,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>ok</code></pre>
 </div>
 </div>
-<div id="g1000010" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.320322+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.325712+00:00&quot;,&quot;total&quot;:0.005392194000002348}}" data-execution_count="18">
+<div id="g1000010" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.709874+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.714808+00:00&quot;,&quot;total&quot;:0.004936017000005677}}" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json, time</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datetime <span class="im">import</span> datetime</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> tempfile <span class="im">import</span> TemporaryDirectory</span>
@@ -499,7 +499,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>ok</code></pre>
 </div>
 </div>
-<div id="3a1590cf" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.325806+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.328357+00:00&quot;,&quot;total&quot;:0.002552442999999016}}" data-execution_count="19">
+<div id="3a1590cf" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.714901+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.717307+00:00&quot;,&quot;total&quot;:0.002408179000013888}}" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># write_model: atomic JSON write round-trips through read_model, leaves no temp file</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datetime <span class="im">import</span> datetime, timezone</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> tempfile <span class="im">import</span> TemporaryDirectory</span>

@@ -278,7 +278,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"full"</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">"summary"</span><span class="fu">:</span> <span class="st">"..."</span><span class="fu">,</span> <span class="dt">"keywords"</span><span class="fu">:</span> <span class="ot">[</span><span class="er">...</span><span class="ot">]</span><span class="fu">,</span> <span class="dt">"evidence"</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">"text"</span><span class="fu">:</span> <span class="st">"..."</span><span class="fu">,</span> <span class="dt">"at"</span><span class="fu">:</span> <span class="dv">123</span><span class="fu">}}</span></span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>If <code>toc.json</code> is missing, <a href="https://doyu.github.io/yttoc/toc.html#generate_toc"><code>generate_toc</code></a> is called first internally. The LLM call returns <code>{full, sections: {path: {...}}}</code> and <a href="https://doyu.github.io/yttoc/summarize.html#_assemble_summaries"><code>_assemble_summaries</code></a> merges it with <code>meta</code> and <code>toc_sections</code> into the canonical shape above.</p>
-<div id="c47f7fe5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.962184+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.968243+00:00&quot;,&quot;total&quot;:0.006060474000001648}}" data-execution_count="5">
+<div id="a4474729" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.397051+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.402990+00:00&quot;,&quot;total&quot;:0.005941786999983378}}" data-execution_count="5">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/summarize.py#L104" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="assembledsummaries" class="level3">
@@ -289,7 +289,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><em>On-disk shape of summaries.json.</em></p>
 </section>
 </div>
-<div id="fe2df884" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.968332+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.971656+00:00&quot;,&quot;total&quot;:0.00332560799999726}}" data-execution_count="6">
+<div id="ff82e63b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.403067+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.406205+00:00&quot;,&quot;total&quot;:0.0031402840000112064}}" data-execution_count="6">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/summarize.py#L98" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="assembledsection" class="level3">
@@ -300,7 +300,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><em>TOC section with LLM-generated summary payload.</em></p>
 </section>
 </div>
-<div id="321c5c36" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.971733+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.975032+00:00&quot;,&quot;total&quot;:0.0033010219999951573}}" data-execution_count="7">
+<div id="cda7034a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.406273+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.409202+00:00&quot;,&quot;total&quot;:0.0029300230000046668}}" data-execution_count="7">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/summarize.py#L89" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="videoblock" class="level3">
@@ -311,7 +311,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><em>Video header subset persisted inside summaries.json.</em></p>
 </section>
 </div>
-<div id="c1469aa3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.975106+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.978380+00:00&quot;,&quot;total&quot;:0.003276635999995392}}" data-execution_count="8">
+<div id="5a313531" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.409260+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.412180+00:00&quot;,&quot;total&quot;:0.0029221220000010817}}" data-execution_count="8">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/summarize.py#L83" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="summaryllmresult" class="level3">
@@ -322,7 +322,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><em>Structured output from the summary generation LLM call (strict-mode friendly: list, not open dict).</em></p>
 </section>
 </div>
-<div id="36f56834" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.978461+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.981732+00:00&quot;,&quot;total&quot;:0.0032727379999997197}}" data-execution_count="9">
+<div id="15976b53" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.412246+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.414991+00:00&quot;,&quot;total&quot;:0.0027470320000020365}}" data-execution_count="9">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/summarize.py#L79" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="pathedsummary" class="level3">
@@ -333,7 +333,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><em>Section summary payload tagged with its section path — one item in the LLM’s sections list.</em></p>
 </section>
 </div>
-<div id="cd0a98e5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.981822+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.985101+00:00&quot;,&quot;total&quot;:0.0032812110000008943}}" data-execution_count="10">
+<div id="198020b8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.415048+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.417797+00:00&quot;,&quot;total&quot;:0.0027513089999899876}}" data-execution_count="10">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/summarize.py#L73" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="sectionsummarypayload" class="level3">
@@ -344,7 +344,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><em>Summary payload for one section or the full video.</em></p>
 </section>
 </div>
-<div id="4cb5b726" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.985174+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.988446+00:00&quot;,&quot;total&quot;:0.0032747300000011137}}" data-execution_count="11">
+<div id="738b8a5b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.417851+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.420592+00:00&quot;,&quot;total&quot;:0.002742474999990918}}" data-execution_count="11">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/summarize.py#L68" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="evidence" class="level3">
@@ -355,7 +355,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><em>A quoted phrase from the transcript with its timestamp.</em></p>
 </section>
 </div>
-<div id="d7d9373b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.988528+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.989886+00:00&quot;,&quot;total&quot;:0.0013616750000053912}}" data-execution_count="12">
+<div id="d7d9373b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.420674+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.421960+00:00&quot;,&quot;total&quot;:0.0012893110000220531}}" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test: _call_summary_llm adapts the LLM's sections LIST into a {path: payload} dict</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (payload carries no 'path' key, so it drops straight into AssembledSection(**sec, **payload))</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> yttoc.summarize <span class="im">import</span> SummaryLLMResult, PathedSummary, SectionSummaryPayload</span>
@@ -387,7 +387,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="tests" class="level2">
 <h2 class="anchored" data-anchor-id="tests">Tests</h2>
-<div id="c1000007" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.990003+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.991182+00:00&quot;,&quot;total&quot;:0.0011812020000050438}}" data-execution_count="13">
+<div id="c1000007" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.422039+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.422716+00:00&quot;,&quot;total&quot;:0.0006798879999792007}}" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> yttoc.core <span class="im">import</span> Segment</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Test 1: slice_segments returns segments within time range</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>segs <span class="op">=</span> [</span>
@@ -411,7 +411,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> sliced <span class="op">==</span> []</span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'ok'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="c1000009" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.991318+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.993757+00:00&quot;,&quot;total&quot;:0.002440685999999914}}" data-execution_count="14">
+<div id="c1000009" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.422830+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.424195+00:00&quot;,&quot;total&quot;:0.0013675270000135242}}" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> yttoc.core <span class="im">import</span> Segment, Meta</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datetime <span class="im">import</span> datetime, timezone</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Test 3: _build_summary_prompt includes section titles and transcript</span></span>
@@ -453,7 +453,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>ok</code></pre>
 </div>
 </div>
-<div id="a1b2c3d4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.993883+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:58.995893+00:00&quot;,&quot;total&quot;:0.0020125249999978223}}" data-execution_count="15">
+<div id="a1b2c3d4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.424277+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.425852+00:00&quot;,&quot;total&quot;:0.00157728700000348}}" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test: VideoBlock, AssembledSection, AssembledSummaries validate required fields and inheritance</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> yttoc.summarize <span class="im">import</span> VideoBlock, AssembledSection, AssembledSummaries</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> yttoc.core <span class="im">import</span> NormalizedSection</span>
@@ -513,7 +513,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="cli" class="level2">
 <h2 class="anchored" data-anchor-id="cli">CLI</h2>
-<div id="3e720932" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:58.999506+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.002752+00:00&quot;,&quot;total&quot;:0.0032483239999976377}}" data-execution_count="17">
+<div id="2656db1d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.429121+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.432044+00:00&quot;,&quot;total&quot;:0.0029243239999914294}}" data-execution_count="17">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/summarize.py#L216" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="yttoc_sum" class="level3">
@@ -527,7 +527,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><em>Display summaries for a cached video.</em></p>
 </section>
 </div>
-<div id="51bc66d6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.002867+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.006589+00:00&quot;,&quot;total&quot;:0.003723853000003885}}" data-execution_count="18">
+<div id="197a08f6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.432128+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.435356+00:00&quot;,&quot;total&quot;:0.003229556999997385}}" data-execution_count="18">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/summarize.py#L151" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="generate_summaries" class="level3">
@@ -540,7 +540,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><em>Generate summaries.json for a cached video. Returns parsed AssembledSummaries.</em></p>
 </section>
 </div>
-<div id="aa6db3d2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.006685+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.009131+00:00&quot;,&quot;total&quot;:0.002448209000000645}}" data-execution_count="19">
+<div id="aa6db3d2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.435440+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.437757+00:00&quot;,&quot;total&quot;:0.0023206799999968553}}" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test 4: generate_summaries returns cached summaries.json without LLM call</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> tempfile <span class="im">import</span> TemporaryDirectory</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> io, contextlib</span>
@@ -587,7 +587,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>ok</code></pre>
 </div>
 </div>
-<div id="d05772a6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.009209+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.012021+00:00&quot;,&quot;total&quot;:0.0028139849999959665}}" data-execution_count="20">
+<div id="d05772a6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.437834+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.439889+00:00&quot;,&quot;total&quot;:0.0020568989999958376}}" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test: --refresh keeps old summaries.json intact when LLM fails</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> tempfile <span class="im">import</span> TemporaryDirectory</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -692,7 +692,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb25-30"><a href="#cb25-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="st">'https://youtube.com/watch?v=VID2'</span> <span class="kw">in</span> out  <span class="co"># full-summary URL line</span></span>
 <span id="cb25-31"><a href="#cb25-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'ok'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="fbf6535c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.012494+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.013278+00:00&quot;,&quot;total&quot;:0.0007881730000036669}}" data-execution_count="21">
+<div id="fbf6535c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.440444+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.441123+00:00&quot;,&quot;total&quot;:0.0006826710000211733}}" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test 6: _render_summaries with single section</span></span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> yttoc.summarize <span class="im">import</span> _render_summaries</span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -710,7 +710,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>ok</code></pre>
 </div>
 </div>
-<div id="r3render01" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.013361+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.014257+00:00&quot;,&quot;total&quot;:0.0008986989999968387}}" data-execution_count="22">
+<div id="r3render01" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.441211+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.441946+00:00&quot;,&quot;total&quot;:0.0007371670000111408}}" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test: _render_summaries (all sections + full) returns expected block</span></span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> yttoc.summarize <span class="im">import</span> _render_summaries</span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -731,7 +731,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>ok</code></pre>
 </div>
 </div>
-<div id="r3render02" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.014345+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.015139+00:00&quot;,&quot;total&quot;:0.0007975699999960284}}" data-execution_count="23">
+<div id="r3render02" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.442021+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.442726+00:00&quot;,&quot;total&quot;:0.0007080350000023827}}" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test: _render_summaries(section='2') returns one section; missing section raises ValueError</span></span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> yttoc.summarize <span class="im">import</span> _render_summaries</span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -753,7 +753,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>ok</code></pre>
 </div>
 </div>
-<div id="0d91d92b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.015231+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.016197+00:00&quot;,&quot;total&quot;:0.0009685829999952489}}" data-execution_count="24">
+<div id="0d91d92b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.442814+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.443938+00:00&quot;,&quot;total&quot;:0.0011268549999954303}}" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test 8: _assemble_summaries raises if LLM omits any toc section (no silent corruption)</span></span>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> yttoc.core <span class="im">import</span> NormalizedSection</span>
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>toc <span class="op">=</span> [</span>
@@ -780,7 +780,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="get_summaries" class="level2">
 <h2 class="anchored" data-anchor-id="get_summaries">get_summaries</h2>
-<div id="b279e32e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.017267+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.020485+00:00&quot;,&quot;total&quot;:0.0032201829999962683}}" data-execution_count="26">
+<div id="8fad9882" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.445152+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.448124+00:00&quot;,&quot;total&quot;:0.0029736279999781345}}" data-execution_count="26">
 <hr>
 <p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/summarize.py#L240" target="_blank" style="float:right; font-size:smaller">source</a></p>
 <section id="get_summaries-1" class="level3">
@@ -792,7 +792,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>*Compatibility wrapper around _get_summaries_strict for tool/CLI consumers expecting {‘error’: …}.*</p>
 </section>
 </div>
-<div id="a37b70d6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.020548+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.022005+00:00&quot;,&quot;total&quot;:0.0014586790000024052}}" data-execution_count="27">
+<div id="a37b70d6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.448184+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.449651+00:00&quot;,&quot;total&quot;:0.0014688370000044415}}" data-execution_count="27">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test 9: _get_summaries_strict returns AssembledSummaries</span></span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> TemporaryDirectory() <span class="im">as</span> d:</span>
 <span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>    root <span class="op">=</span> Path(d)</span>
@@ -839,7 +839,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">assert</span> <span class="va">False</span>, <span class="st">'expected FileNotFoundError'</span></span>
 <span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'ok'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="4197e7b5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.022174+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.023918+00:00&quot;,&quot;total&quot;:0.0017457470000010744}}" data-execution_count="28">
+<div id="4197e7b5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.449828+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.451884+00:00&quot;,&quot;total&quot;:0.0020583200000032775}}" data-execution_count="28">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test: _get_summaries_strict rejects a corrupted summaries.json (missing evidence field)</span></span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> tempfile <span class="im">import</span> TemporaryDirectory</span>
 <span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pydantic <span class="im">import</span> ValidationError</span>
@@ -874,7 +874,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>ok</code></pre>
 </div>
 </div>
-<div id="07074025" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.023993+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.025026+00:00&quot;,&quot;total&quot;:0.001036030999998161}}" data-execution_count="29">
+<div id="07074025" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.451963+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.453178+00:00&quot;,&quot;total&quot;:0.0012164529999836304}}" data-execution_count="29">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test: AssembledSummaries round-trip preserves fields through model_dump_json -&gt; model_validate_json</span></span>
 <span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> yttoc.summarize <span class="im">import</span> AssembledSummaries, VideoBlock, AssembledSection</span>
 <span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a></span>

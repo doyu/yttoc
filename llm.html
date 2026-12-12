@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Thin structured-output helper for OpenAI + Pydantic">
+<meta name="description" content="Thin structured-output helper for codex CLI / OpenAI + Pydantic">
 
 <title>llm – yttoc</title>
 <style>
@@ -114,10 +114,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <link rel="stylesheet" href="styles.css">
 <meta property="og:title" content="llm – yttoc">
-<meta property="og:description" content="Thin structured-output helper for OpenAI + Pydantic">
+<meta property="og:description" content="Thin structured-output helper for codex CLI / OpenAI + Pydantic">
 <meta property="og:site_name" content="yttoc">
 <meta name="twitter:title" content="llm – yttoc">
-<meta name="twitter:description" content="Thin structured-output helper for OpenAI + Pydantic">
+<meta name="twitter:description" content="Thin structured-output helper for codex CLI / OpenAI + Pydantic">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -225,7 +225,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#design" id="toc-design" class="nav-link active" data-scroll-target="#design">Design</a></li>
-  <li><a href="#tests" id="toc-tests" class="nav-link" data-scroll-target="#tests">Tests</a></li>
+  <li><a href="#codex_structured" id="toc-codex_structured" class="nav-link" data-scroll-target="#codex_structured"><code>_codex_structured</code></a></li>
+  <li><a href="#generate_structured" id="toc-generate_structured" class="nav-link" data-scroll-target="#generate_structured"><code>generate_structured</code></a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/doyu/yttoc/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="llm.html.md"><i class="bi bi-file-code"></i>Markdown</a></li></ul></div></nav>
     </div>
@@ -239,7 +240,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div>
   <div class="description">
-    Thin structured-output helper for OpenAI + Pydantic
+    Thin structured-output helper for codex CLI / OpenAI + Pydantic
   </div>
 </div>
 
@@ -261,65 +262,93 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="design">Design</h2>
 <p>This helper removes the duplicated OpenAI structured-output boilerplate used by <code>toc.py</code> and <code>summarize.py</code>.</p>
 <p>It intentionally supports only the current shape: one prompt in, one structured Pydantic result out.</p>
-<div id="dfecf738" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.357756+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.361585+00:00&quot;,&quot;total&quot;:0.003831864999995105}}" data-execution_count="3">
-<hr>
-<p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/llm.py#L18" target="_blank" style="float:right; font-size:smaller">source</a></p>
-<section id="generate_structured" class="level3">
-<h3 class="anchored" data-anchor-id="generate_structured">generate_structured</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> generate_structured(</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    prompt:<span class="bu">str</span>, <span class="co"># Full user prompt</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    response_model:<span class="bu">type</span>[<span class="op">~</span>TModel], <span class="co"># Pydantic response model</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">*</span>, model:<span class="bu">str</span><span class="op">=</span><span class="st">'gpt-5.4'</span>, <span class="co"># OpenAI model name</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    client:Any<span class="op">=</span><span class="va">None</span>, <span class="co"># Optional prebuilt OpenAI-compatible client for tests</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;~</span>TModel: <span class="co"># Parsed response model instance</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><em>Call OpenAI structured output in strict mode and return the parsed Pydantic model.</em></p>
+<p>Backend: <code>codex exec</code> (ChatGPT login) by default; set <code>YTTOC_LLM=openai</code> to use the OpenAI API.</p>
 </section>
-</div>
-</section>
-<section id="tests" class="level2">
-<h2 class="anchored" data-anchor-id="tests">Tests</h2>
-<div id="h1000007" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:07:59.361706+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:07:59.364472+00:00&quot;,&quot;total&quot;:0.0027678140000020335}}" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pydantic <span class="im">import</span> BaseModel</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> _ToyResult(BaseModel):</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    answer: <span class="bu">str</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> _FakeCompletions:</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">"Fake .parse() — strict mode returns an already-parsed model on .message.parsed."</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, parsed):</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.kw <span class="op">=</span> <span class="va">None</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.parsed <span class="op">=</span> parsed</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> parse(<span class="va">self</span>, <span class="op">**</span>kw):</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.kw <span class="op">=</span> kw</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>        parsed <span class="op">=</span> <span class="va">self</span>.parsed</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>        <span class="kw">class</span> _Message:</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>            <span class="cf">pass</span></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>        _Message.parsed <span class="op">=</span> parsed</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>        <span class="kw">class</span> _Choice:</span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>            message <span class="op">=</span> _Message()</span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>        <span class="kw">class</span> _Response:</span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>            choices <span class="op">=</span> [_Choice()]</span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> _Response()</span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> _FakeChat:</span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, parsed):</span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.completions <span class="op">=</span> _FakeCompletions(parsed)</span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> _FakeClient:</span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, parsed):</span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.chat <span class="op">=</span> _FakeChat(parsed)</span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>client <span class="op">=</span> _FakeClient(_ToyResult(answer<span class="op">=</span><span class="st">'ok'</span>))</span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> generate_structured(<span class="st">'hello'</span>, _ToyResult, model<span class="op">=</span><span class="st">'gpt-test'</span>, client<span class="op">=</span>client)</span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> result <span class="op">==</span> _ToyResult(answer<span class="op">=</span><span class="st">'ok'</span>)</span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> client.chat.completions.kw[<span class="st">'model'</span>] <span class="op">==</span> <span class="st">'gpt-test'</span></span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> client.chat.completions.kw[<span class="st">'messages'</span>] <span class="op">==</span> [{<span class="st">'role'</span>: <span class="st">'user'</span>, <span class="st">'content'</span>: <span class="st">'hello'</span>}]</span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="co"># The Pydantic model class is passed directly as response_format (strict mode).</span></span>
-<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> client.chat.completions.kw[<span class="st">'response_format'</span>] <span class="kw">is</span> _ToyResult</span>
-<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'ok'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="codex_structured" class="level2">
+<h2 class="anchored" data-anchor-id="codex_structured"><a href="https://doyu.github.io/yttoc/llm.html#_codex_structured"><code>_codex_structured</code></a></h2>
+<p>Runs <code>codex exec</code> (ChatGPT login, no API credit) with the model’s strict JSON schema and parses the last message.</p>
+<div id="51a14288" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.743722+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.746372+00:00&quot;,&quot;total&quot;:0.0026524609999967197}}" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pydantic <span class="im">import</span> BaseModel</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> _ToyResult(BaseModel):</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    answer: <span class="bu">str</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> _fake_run(cmd, <span class="op">**</span>kw):</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    _fake_run.cmd, _fake_run.kw <span class="op">=</span> cmd, kw</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    _fake_run.schema <span class="op">=</span> json.loads(Path(cmd[cmd.index(<span class="st">'--output-schema'</span>) <span class="op">+</span> <span class="dv">1</span>]).read_text())</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    Path(cmd[cmd.index(<span class="st">'-o'</span>) <span class="op">+</span> <span class="dv">1</span>]).write_text(<span class="st">'{"answer": "ok"}'</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> _codex_structured(<span class="st">'hello'</span>, _ToyResult, run<span class="op">=</span>_fake_run) <span class="op">==</span> _ToyResult(answer<span class="op">=</span><span class="st">'ok'</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> _fake_run.cmd[:<span class="dv">2</span>] <span class="op">==</span> [<span class="st">'codex'</span>, <span class="st">'exec'</span>] <span class="kw">and</span> _fake_run.cmd[<span class="op">-</span><span class="dv">1</span>] <span class="op">==</span> <span class="st">'-'</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> _fake_run.kw[<span class="st">'input'</span>] <span class="op">==</span> <span class="st">'hello'</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> _fake_run.schema[<span class="st">'additionalProperties'</span>] <span class="kw">is</span> <span class="va">False</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'ok'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>ok</code></pre>
 </div>
+</div>
+</section>
+<section id="generate_structured" class="level2">
+<h2 class="anchored" data-anchor-id="generate_structured"><a href="https://doyu.github.io/yttoc/llm.html#generate_structured"><code>generate_structured</code></a></h2>
+<div id="be05dad5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:10:01.747199+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:10:01.751062+00:00&quot;,&quot;total&quot;:0.0038649190000228373}}" data-execution_count="5">
+<hr>
+<p><a href="https://github.com/doyu/yttoc/blob/main/yttoc/llm.py#L36" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="generate_structured-1" class="level3">
+<h3 class="anchored" data-anchor-id="generate_structured-1">generate_structured</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> generate_structured(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    prompt:<span class="bu">str</span>, <span class="co"># Full user prompt</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    response_model:<span class="bu">type</span>[<span class="op">~</span>TModel], <span class="co"># Pydantic response model</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">*</span>, model:<span class="bu">str</span><span class="op">=</span><span class="st">'gpt-5.4'</span>, <span class="co"># OpenAI model name (ignored by codex)</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    client:Any<span class="op">=</span><span class="va">None</span>, <span class="co"># Optional prebuilt OpenAI-compatible client for tests</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;~</span>TModel: <span class="co"># Parsed response model instance</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Return a structured result via codex CLI, or OpenAI API when <code>YTTOC_LLM=openai</code> or <code>client</code> is given.</em></p>
+</section>
+</div>
+<div id="h1000007" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> _FakeCompletions:</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"Fake .parse() — strict mode returns an already-parsed model on .message.parsed."</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, parsed):</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.kw <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.parsed <span class="op">=</span> parsed</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> parse(<span class="va">self</span>, <span class="op">**</span>kw):</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.kw <span class="op">=</span> kw</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>        parsed <span class="op">=</span> <span class="va">self</span>.parsed</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>        <span class="kw">class</span> _Message:</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">pass</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>        _Message.parsed <span class="op">=</span> parsed</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>        <span class="kw">class</span> _Choice:</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>            message <span class="op">=</span> _Message()</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>        <span class="kw">class</span> _Response:</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>            choices <span class="op">=</span> [_Choice()]</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> _Response()</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> _FakeChat:</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, parsed):</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.completions <span class="op">=</span> _FakeCompletions(parsed)</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> _FakeClient:</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, parsed):</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.chat <span class="op">=</span> _FakeChat(parsed)</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>client <span class="op">=</span> _FakeClient(_ToyResult(answer<span class="op">=</span><span class="st">'ok'</span>))</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> generate_structured(<span class="st">'hello'</span>, _ToyResult, model<span class="op">=</span><span class="st">'gpt-test'</span>, client<span class="op">=</span>client)</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> result <span class="op">==</span> _ToyResult(answer<span class="op">=</span><span class="st">'ok'</span>)</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> client.chat.completions.kw[<span class="st">'model'</span>] <span class="op">==</span> <span class="st">'gpt-test'</span></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> client.chat.completions.kw[<span class="st">'messages'</span>] <span class="op">==</span> [{<span class="st">'role'</span>: <span class="st">'user'</span>, <span class="st">'content'</span>: <span class="st">'hello'</span>}]</span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a><span class="co"># The Pydantic model class is passed directly as response_format (strict mode).</span></span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> client.chat.completions.kw[<span class="st">'response_format'</span>] <span class="kw">is</span> _ToyResult</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'ok'</span>)</span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a><span class="co"># Default backend (YTTOC_LLM unset) is codex.</span></span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>_orig_codex <span class="op">=</span> _codex_structured</span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>_codex_structured <span class="op">=</span> <span class="kw">lambda</span> prompt, response_model: response_model(answer<span class="op">=</span><span class="st">'via codex'</span>)</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>_saved <span class="op">=</span> os.environ.pop(<span class="st">'YTTOC_LLM'</span>, <span class="va">None</span>)</span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> generate_structured(<span class="st">'hello'</span>, _ToyResult) <span class="op">==</span> _ToyResult(answer<span class="op">=</span><span class="st">'via codex'</span>)</span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>    _codex_structured <span class="op">=</span> _orig_codex</span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> _saved <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>: os.environ[<span class="st">'YTTOC_LLM'</span>] <span class="op">=</span> _saved</span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'ok'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 
 

@@ -283,7 +283,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="installation" class="level3">
 <h3 class="anchored" data-anchor-id="installation">Installation</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install git+https://github.com/doyu/yttoc.git</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Requirements:</strong> - Python 3.9+ - <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> (installed automatically) - <code>OPENAI_API_KEY</code> environment variable set (for <code>yttoc-toc</code> and <code>yttoc-sum</code>)</p>
+<p><strong>Requirements:</strong> - Python 3.9+ - <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> (installed automatically) - <a href="https://github.com/openai/codex">Codex CLI</a> logged in with ChatGPT (<code>codex login</code>) for <code>yttoc-toc</code> and <code>yttoc-sum</code>; set <code>YTTOC_LLM=openai</code> to use <code>OPENAI_API_KEY</code> instead. <code>yttoc-ask</code> still needs <code>OPENAI_API_KEY</code></p>
 </section>
 </section>
 <section id="example-andrej-karpathy-on-code-agents-66-min" class="level2">

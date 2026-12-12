@@ -11,9 +11,39 @@ used by `toc.py` and `summarize.py`.
 It intentionally supports only the current shape: one prompt in, one
 structured Pydantic result out.
 
+Backend: `codex exec` (ChatGPT login) by default; set `YTTOC_LLM=openai`
+to use the OpenAI API.
+
+## [`_codex_structured`](https://doyu.github.io/yttoc/llm.html#_codex_structured)
+
+Runs `codex exec` (ChatGPT login, no API credit) with the model’s strict
+JSON schema and parses the last message.
+
+``` python
+from pydantic import BaseModel
+
+class _ToyResult(BaseModel):
+    answer: str
+
+def _fake_run(cmd, **kw):
+    _fake_run.cmd, _fake_run.kw = cmd, kw
+    _fake_run.schema = json.loads(Path(cmd[cmd.index('--output-schema') + 1]).read_text())
+    Path(cmd[cmd.index('-o') + 1]).write_text('{"answer": "ok"}')
+
+assert _codex_structured('hello', _ToyResult, run=_fake_run) == _ToyResult(answer='ok')
+assert _fake_run.cmd[:2] == ['codex', 'exec'] and _fake_run.cmd[-1] == '-'
+assert _fake_run.kw['input'] == 'hello'
+assert _fake_run.schema['additionalProperties'] is False
+print('ok')
+```
+
+    ok
+
+## [`generate_structured`](https://doyu.github.io/yttoc/llm.html#generate_structured)
+
 ------------------------------------------------------------------------
 
-<a href="https://github.com/doyu/yttoc/blob/main/yttoc/llm.py#L18"
+<a href="https://github.com/doyu/yttoc/blob/main/yttoc/llm.py#L36"
 target="_blank" style="float:right; font-size:smaller">source</a>
 
 ### generate_structured
@@ -22,22 +52,15 @@ target="_blank" style="float:right; font-size:smaller">source</a>
 def generate_structured(
     prompt:str, # Full user prompt
     response_model:type[~TModel], # Pydantic response model
-    *, model:str='gpt-5.4', # OpenAI model name
+    *, model:str='gpt-5.4', # OpenAI model name (ignored by codex)
     client:Any=None, # Optional prebuilt OpenAI-compatible client for tests
 )->~TModel: # Parsed response model instance
 ```
 
-*Call OpenAI structured output in strict mode and return the parsed
-Pydantic model.*
-
-## Tests
+*Return a structured result via codex CLI, or OpenAI API when
+`YTTOC_LLM=openai` or `client` is given.*
 
 ``` python
-from pydantic import BaseModel
-
-class _ToyResult(BaseModel):
-    answer: str
-
 class _FakeCompletions:
     "Fake .parse() — strict mode returns an already-parsed model on .message.parsed."
     def __init__(self, parsed):
@@ -71,6 +94,15 @@ assert client.chat.completions.kw['messages'] == [{'role': 'user', 'content': 'h
 # The Pydantic model class is passed directly as response_format (strict mode).
 assert client.chat.completions.kw['response_format'] is _ToyResult
 print('ok')
-```
 
-    ok
+# Default backend (YTTOC_LLM unset) is codex.
+_orig_codex = _codex_structured
+_codex_structured = lambda prompt, response_model: response_model(answer='via codex')
+_saved = os.environ.pop('YTTOC_LLM', None)
+try:
+    assert generate_structured('hello', _ToyResult) == _ToyResult(answer='via codex')
+finally:
+    _codex_structured = _orig_codex
+    if _saved is not None: os.environ['YTTOC_LLM'] = _saved
+print('ok')
+```
