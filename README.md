@@ -26,8 +26,10 @@ pip install git+https://github.com/doyu/yttoc.git
 
 **Requirements:** - Python 3.9+ -
 [yt-dlp](https://github.com/yt-dlp/yt-dlp) (installed automatically) -
-`OPENAI_API_KEY` environment variable set (for `yttoc-toc` and
-`yttoc-sum`)
+[Codex CLI](https://github.com/openai/codex) logged in with ChatGPT
+(`codex login`) for `yttoc-toc` and `yttoc-sum`; set `YTTOC_LLM=openai`
+to use `OPENAI_API_KEY` instead. `yttoc-ask` still needs
+`OPENAI_API_KEY`
 
 ## Example: Andrej Karpathy on Code Agents (66 min)
 
